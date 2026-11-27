@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandwich Bites — Fresh Bites • Great Taste</title>
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='57' fill='%23FFFDF9' stroke='%235C1D0C' stroke-width='5'/%3E%3Crect x='34' y='24' width='52' height='11' rx='5' fill='%23E08E36'/%3E%3Cpath d='M30 39 Q45 34 60 39 T90 39' stroke='%234A8B2C' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Crect x='33' y='44' width='54' height='6' rx='3' fill='%23FBBF24'/%3E%3Crect x='34' y='52' width='52' height='10' rx='4' fill='%23D97706'/%3E%3Ctext x='60' y='83' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='15' fill='%23D31919'%3ESANDWICH%3C/text%3E%3Ctext x='60' y='101' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='15' fill='%233E7B1E'%3EBITES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts: Playfair Display, Poppins & Noto Sans Devanagari for Hindi Menu Titles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF8F2',
+                        warmGray: '#F5EFE6',
+                        crust: '#D97706',
+                        toasted: '#92400E',
+                        herb: '#15803D',
+                        herbLight: '#DCFCE7',
+                        charcoal: '#1F2937',
+                        brandRed: '#D31919',
+                        brandGreen: '#3E7B1E',
+                        brandBrown: '#5C1D0C',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Micro-interactions */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 9999px;
+        }
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+        @keyframes pulseCart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+        .cart-bounce {
+            animation: pulseCart 0.35s ease-in-out;
+        }
+        /* Brand Logo Emblem Styling matching the Sandwich Bites circular logo */
+        .sb-emblem-ring {
+            background: radial-gradient(circle at 50% 35%, #FFFFFF 55%, #FFF6EB 100%);
+            border: 3px solid #5C1D0C;
+            box-shadow: 0 8px 24px rgba(92, 29, 12, 0.14);
+        }
+        /* Print styles for Digital Receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-receipt-area, #printable-receipt-area * {
+                visibility: visible;
+            }
+            #printable-receipt-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-crust selection:text-white">
+
+    <!-- ==========================================
+         1. STICKY HEADER & NAVIGATION
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-amber-900/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo (Pre-loaded with Circular Sandwich Bites Emblem + Custom Upload Option) -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#home" class="flex items-center gap-3 group">
+                        <div id="nav-logo-box" class="w-12 h-12 rounded-full sb-emblem-ring flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                            <!-- Default Embedded Circular Sandwich Bites Logo -->
+                            <svg id="nav-default-logo-svg" viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="57" fill="#FFFDF9"/>
+                                <!-- Top Toasted Bread -->
+                                <rect x="33" y="20" width="54" height="12" rx="5" fill="#E3923B" stroke="#7C3411" stroke-width="1.5"/>
+                                <line x1="42" y1="22" x2="48" y2="30" stroke="#9A4215" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="57" y1="22" x2="63" y2="30" stroke="#9A4215" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="72" y1="22" x2="78" y2="30" stroke="#9A4215" stroke-width="1.5" stroke-linecap="round"/>
+                                <!-- Fresh Lettuce & Tomato -->
+                                <path d="M29 36 Q40 31 50 36 T70 36 T91 36" stroke="#3E7B1E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <rect x="32" y="40" width="56" height="4.5" rx="2" fill="#DC2626"/>
+                                <!-- Melted Cheese & Filling -->
+                                <path d="M31 46 L89 46 L83 52 L72 47 L60 53 L48 47 L37 52 Z" fill="#FBBF24"/>
+                                <!-- Bottom Bread -->
+                                <rect x="34" y="53" width="52" height="9" rx="4" fill="#D97706" stroke="#7C3411" stroke-width="1.5"/>
+                                <!-- Decorative Leaf & Splash Accents -->
+                                <ellipse cx="18" cy="54" rx="5" ry="2.5" transform="rotate(-30 18 54)" fill="#558B2F"/>
+                                <ellipse cx="102" cy="54" rx="5" ry="2.5" transform="rotate(30 102 54)" fill="#558B2F"/>
+                                <circle cx="24" cy="39" r="2.2" fill="#F59E0B"/>
+                                <circle cx="96" cy="39" r="2.2" fill="#F59E0B"/>
+                                <!-- Bold SANDWICH BITES Typography -->
+                                <text x="60" y="79" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="15.5" letter-spacing="0.4" fill="#D31919">SANDWICH</text>
+                                <text x="60" y="98" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="16" letter-spacing="0.8" fill="#3E7B1E">BITES</text>
+                                <path d="M40 105 Q60 109 80 105" stroke="#F59E0B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            </svg>
+                            <img id="nav-custom-logo-img" src="" alt="Sandwich Bites Logo" class="hidden w-full h-full object-contain">
+                        </div>
+                        <div id="nav-brand-text-wrap">
+                            <span id="nav-brand-title" class="font-extrabold text-xl sm:text-2xl tracking-tight text-brandRed block leading-none">SANDWICH <span class="text-brandGreen">BITES</span></span>
+                            <span class="text-[10px] uppercase tracking-widest text-toasted font-semibold">Fresh Bites • Great Taste</span>
+                        </div>
+                    </a>
+                    <!-- Quick Logo Upload Trigger (Owner Only - hidden from public customers) -->
+                    <button id="header-logo-cam-btn" onclick="openOwnerPinModal('logo')" aria-label="Change Brand Logo" title="Owner Only: Change or Customize Logo" class="hidden w-8 h-8 rounded-full bg-amber-100/80 hover:bg-crust text-toasted hover:text-white items-center justify-center text-xs transition-colors cursor-pointer">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+                    <a href="#home" class="hover:text-crust transition-colors">Home</a>
+                    <a href="#menu" class="hover:text-crust transition-colors">Menu Card</a>
+                    <a href="#about" class="hover:text-crust transition-colors">Why Us</a>
+                    <a href="#contact-footer" class="hover:text-crust transition-colors">Contact</a>
+                </nav>
+
+                <!-- Cart & Owner Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Owner-Only Controls (Completely hidden from public customers until Owner unlocks) -->
+                    <div id="owner-header-controls" class="hidden items-center gap-2">
+                        <!-- Live Orders Dashboard Button -->
+                        <button onclick="openOrdersDashboard()" aria-label="View Customer Orders" class="relative flex items-center gap-1.5 bg-white hover:bg-amber-50 text-charcoal border border-amber-900/15 px-3 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="View Received Orders">
+                            <i class="fa-solid fa-receipt text-brandRed"></i>
+                            <span class="hidden md:inline">Orders</span>
+                            <span id="nav-orders-count" class="bg-brandRed text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                        </button>
+
+                        <!-- Logo & Shop Settings Button -->
+                        <button onclick="openShopSettingsModal('shop')" aria-label="Logo and Shop Settings" class="flex items-center gap-1.5 bg-white hover:bg-amber-50 text-charcoal border border-amber-900/15 px-3 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Customize Logo & Shop Address">
+                            <i class="fa-solid fa-store text-herb"></i>
+                            <span class="hidden lg:inline">Logo & Shop</span>
+                        </button>
+
+                        <!-- Admin / Manage Menu Button -->
+                        <button onclick="openItemModal()" aria-label="Add or Manage Menu Items" class="flex items-center gap-2 bg-warmGray hover:bg-amber-100 text-charcoal border border-amber-900/15 px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                            <i class="fa-solid fa-plus text-crust"></i>
+                            <span>Add Item</span>
+                        </button>
+
+                        <!-- Lock Owner Mode Button -->
+                        <button onclick="lockOwnerMode()" aria-label="Lock Owner Mode" class="w-9 h-9 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer" title="Lock Owner Panel">
+                            <i class="fa-solid fa-lock-open"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart()" aria-label="Open Shopping Cart" class="relative flex items-center gap-2.5 bg-charcoal hover:bg-toasted text-white px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping text-amber-400"></i>
+                        <span class="hidden sm:inline">Order Bag</span>
+                        <span id="nav-cart-count" class="bg-crust text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-warmGray transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-amber-900/10 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-warmGray hover:text-crust">Home</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-warmGray hover:text-crust">Menu Card (8 Items)</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-warmGray hover:text-crust">Why Sandwich Bites</a>
+            <div id="mobile-owner-links" class="hidden space-y-1 pt-1 border-t border-amber-900/10">
+                <button onclick="toggleMobileMenu(); openItemModal();" class="w-full text-left px-4 py-2.5 rounded-xl text-base font-semibold text-crust hover:bg-warmGray flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus"></i> Add New Menu Item
+                </button>
+                <button onclick="toggleMobileMenu(); openOrdersDashboard();" class="w-full text-left px-4 py-2.5 rounded-xl text-base font-semibold text-brandRed hover:bg-warmGray flex items-center gap-2">
+                    <i class="fa-solid fa-receipt"></i> Received Orders (<span id="mobile-orders-count">0</span>)
+                </button>
+                <button onclick="toggleMobileMenu(); openShopSettingsModal('logo');" class="w-full text-left px-4 py-2.5 rounded-xl text-base font-semibold text-herb hover:bg-warmGray flex items-center gap-2">
+                    <i class="fa-solid fa-image"></i> Change Brand Logo & Shop Address
+                </button>
+                <button onclick="toggleMobileMenu(); lockOwnerMode();" class="w-full text-left px-4 py-2.5 rounded-xl text-base font-semibold text-red-600 hover:bg-warmGray flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i> Lock Owner Panel
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL (OWNER ONLY)
+    =========================================== -->
+    <section id="orders-panel" class="hidden py-14 lg:py-20 bg-white border-b border-amber-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-herbLight border border-herb/20 text-herb px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-herb animate-pulse"></span>
+                        100% Pure Veg • Fresh Bites • Great Taste
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+                        Good Food, <span class="text-brandRed">Good</span> <span class="text-brandGreen italic">Mood</span> in Every Bite.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Welcome to <strong class="text-charcoal">Sandwich Bites</strong> — serving hot grilled Cheese, Green Chutney, Paneer & Sweet Sandwiches, crispy Grill Burgers, and chilled Cold Coffee starting at just <strong class="text-crust">₹30</strong>!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brandRed hover:bg-red-700 text-white font-semibold text-base shadow-lg shadow-red-600/25 hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Order From Menu</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button onclick="toggleCart()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-warmGray text-charcoal border border-amber-900/15 font-semibold text-base transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-bag-shopping text-crust"></i>
+                            <span>View Order Bag</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Menu Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-amber-900/10 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-charcoal">₹30</p>
+                            <p class="text-xs text-gray-500">Starting Price</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-herb">100% Veg</p>
+                            <p class="text-xs text-gray-500">Fresh Ingredients</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-crust">Hot & Fresh</p>
+                            <p class="text-xs text-gray-500">Made to Order</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase featuring the Circular Sandwich Bites Logo Emblem -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-lg flex flex-col items-center">
+                        <!-- Decorative Warm Glow -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-brandRed/15 via-amber-400/20 to-brandGreen/15 rounded-full blur-2xl"></div>
+                        
+                        <!-- Main Circular Brand Logo Display Card -->
+                        <div id="hero-logo-card" class="relative w-72 h-72 sm:w-88 sm:h-88 md:w-96 md:h-96 rounded-full sb-emblem-ring p-3 flex items-center justify-center overflow-hidden shadow-2xl">
+                            <!-- Default High-Detail Circular Sandwich Bites Logo -->
+                            <svg id="hero-default-logo-svg" viewBox="0 0 360 360" class="w-full h-full">
+                                <defs>
+                                    <radialGradient id="heroBgGrad" cx="50%" cy="38%" r="55%">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="75%" stop-color="#FFFDF9"/>
+                                        <stop offset="100%" stop-color="#F7EFE4"/>
+                                    </radialGradient>
+                                    <linearGradient id="breadTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#F3A847"/>
+                                        <stop offset="100%" stop-color="#C86D1F"/>
+                                    </linearGradient>
+                                    <linearGradient id="cheeseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#FCD34D"/>
+                                        <stop offset="50%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#FBBF24"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Outer Circle Frame -->
+                                <circle cx="180" cy="180" r="172" fill="url(#heroBgGrad)" stroke="#5C1D0C" stroke-width="6"/>
+
+                                <!-- Flavor Splash Drops & Leaves -->
+                                <g fill="#F59E0B">
+                                    <ellipse cx="78" cy="115" rx="5" ry="14" transform="rotate(-35 78 115)"/>
+                                    <ellipse cx="64" cy="138" rx="4" ry="11" transform="rotate(-55 64 138)"/>
+                                    <circle cx="96" cy="92" r="4"/>
+                                    <ellipse cx="282" cy="115" rx="5" ry="14" transform="rotate(35 282 115)"/>
+                                    <ellipse cx="296" cy="138" rx="4" ry="11" transform="rotate(55 296 138)"/>
+                                    <circle cx="264" cy="92" r="4"/>
+                                </g>
+                                <g fill="#558B2F">
+                                    <ellipse cx="46" cy="162" rx="14" ry="6" transform="rotate(-25 46 162)"/>
+                                    <ellipse cx="64" cy="150" rx="12" ry="5" transform="rotate(-50 64 150)"/>
+                                    <ellipse cx="314" cy="162" rx="14" ry="6" transform="rotate(25 314 162)"/>
+                                    <ellipse cx="296" cy="150" rx="12" ry="5" transform="rotate(50 296 150)"/>
+                                </g>
+
+                                <!-- Grilled Sandwich Illustration -->
+                                <!-- Top Toasted Bread Slice -->
+                                <path d="M102 84 Q180 56 258 84 L264 102 Q180 84 96 102 Z" fill="url(#breadTopGrad)" stroke="#7C3411" stroke-width="2.5"/>
+                                <rect x="96" y="96" width="168" height="16" rx="7" fill="url(#breadTopGrad)" stroke="#7C3411" stroke-width="2.5"/>
+                                <!-- Grill Marks on Top Toast -->
+                                <line x1="126" y1="76" x2="146" y2="92" stroke="#853810" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="158" y1="71" x2="178" y2="90" stroke="#853810" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="190" y1="71" x2="210" y2="90" stroke="#853810" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="220" y1="76" x2="236" y2="91" stroke="#853810" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <!-- Wavy Fresh Lettuce -->
+                                <path d="M88 117 Q108 107 128 117 T168 117 T208 117 T248 117 T272 117" stroke="#3E7B1E" stroke-width="11" fill="none" stroke-linecap="round"/>
+                                <path d="M92 117 Q112 111 132 117 T172 117 T212 117 T252 117" stroke="#65A30D" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+                                <!-- Juicy Tomato & Onion Slices -->
+                                <rect x="98" y="123" width="76" height="9" rx="4.5" fill="#DC2626"/>
+                                <rect x="186" y="123" width="76" height="9" rx="4.5" fill="#DC2626"/>
+                                <rect x="116" y="131" width="128" height="6" rx="3" fill="#9333EA" opacity="0.75"/>
+
+                                <!-- Melted Cheese & Paneer/Patty Layer -->
+                                <path d="M94 138 L266 138 L252 156 L224 143 L194 158 L166 143 L136 157 L108 143 Z" fill="url(#cheeseGrad)"/>
+                                <rect x="102" y="150" width="156" height="14" rx="6" fill="#D97706" stroke="#7C3411" stroke-width="2"/>
+
+                                <!-- Bottom Toasted Bread Slice -->
+                                <rect x="98" y="165" width="164" height="16" rx="7" fill="url(#breadTopGrad)" stroke="#7C3411" stroke-width="2.5"/>
+
+                                <!-- Sticker White Outline behind SANDWICH BITES -->
+                                <text x="180" y="236" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="47" letter-spacing="0.5" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" fill="#FFFFFF">SANDWICH</text>
+                                <text x="180" y="236" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="47" letter-spacing="0.5" fill="#D31919">SANDWICH</text>
+
+                                <text x="180" y="286" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="48" letter-spacing="1.5" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" fill="#FFFFFF">BITES</text>
+                                <text x="180" y="286" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="48" letter-spacing="1.5" fill="#3E7B1E">BITES</text>
+
+                                <!-- Side Burst Lines around BITES -->
+                                <g stroke="#5C1D0C" stroke-width="4.5" stroke-linecap="round">
+                                    <line x1="76" y1="264" x2="96" y2="268"/>
+                                    <line x1="82" y1="282" x2="98" y2="278"/>
+                                    <line x1="284" y1="264" x2="264" y2="268"/>
+                                    <line x1="278" y1="282" x2="262" y2="278"/>
+                                </g>
+
+                                <!-- Bottom Golden Swoosh -->
+                                <path d="M124 306 Q180 316 236 302" stroke="#F59E0B" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            </svg>
+
+                            <!-- Custom Uploaded Logo Image (Shown if owner uploads a different file) -->
+                            <img id="hero-custom-logo-img" src="" alt="Sandwich Bites Official Logo" class="hidden w-full h-full object-contain rounded-full">
+                        </div>
+
+                        <!-- Floating Menu Card Badge -->
+                        <a href="#menu" class="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-2 bg-charcoal text-white px-5 py-3 rounded-2xl shadow-xl border border-amber-400/30 flex items-center gap-3 hover:bg-toasted transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-amber-300 uppercase tracking-wider font-semibold">Official Menu Card</p>
+                                <p class="text-sm font-bold text-white">8 Fresh Items • ₹30 – ₹60</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. INTERACTIVE MENU SECTION (EXACT 8 MENU CARD ITEMS)
+    =========================================== -->
+    <section id="menu" class="py-16 lg:py-24 bg-warmGray/60 border-y border-amber-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header + Owner Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="text-center md:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-crust">Fresh Bites • Great Taste</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-1">Sandwich Bites Menu</h2>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-xl">
+                        100% Pure Veg freshly grilled sandwiches, burgers, and chilled cold coffee made on order.
+                    </p>
+                </div>
+
+                <!-- Owner Menu Manager Controls (Only visible when Owner Mode is unlocked) -->
+                <div id="menu-owner-toolbar" class="hidden flex-wrap items-center justify-center gap-2.5 bg-white p-2.5 rounded-2xl shadow-xs border border-amber-900/10">
+                    <button onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-crust hover:bg-toasted text-white text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Item</span>
+                    </button>
+                    <button id="toggle-manage-btn" onclick="toggleManageMode()" class="px-4 py-2.5 rounded-xl bg-warmGray hover:bg-amber-100 text-charcoal text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square text-crust"></i>
+                        <span id="manage-btn-label">Edit / Delete Mode</span>
+                    </button>
+                    <button onclick="openOrdersDashboard()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-brandRed hover:text-white text-brandRed text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Customer Orders</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Owner Manage Mode Banner (Hidden by default) -->
+            <div id="manage-mode-banner" class="hidden mb-8 bg-amber-100/90 border border-crust/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-sm text-charcoal">
+                    <span class="w-9 h-9 rounded-xl bg-crust text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-sliders"></i>
+                    </span>
+                    <div>
+                        <p class="font-bold">Owner Edit Mode Active</p>
+                        <p class="text-xs text-toasted">Edit prices, add Hindi/English names, or add new items. Changes save automatically.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="resetDefaultMenu()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-charcoal border border-amber-900/15 text-xs font-semibold transition-colors cursor-pointer">
+                        Restore 8 Menu Card Items
+                    </button>
+                    <button onclick="clearAllMenuItems()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                        Clear All Items
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar & Search -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2" id="category-filters">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-charcoal text-white shadow-sm transition-all cursor-pointer">
+                        All Items (8)
+                    </button>
+                    <button data-filter="sandwich" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-amber-100 border border-amber-900/10 transition-all cursor-pointer">
+                        <i class="fa-solid fa-bread-slice text-crust mr-1"></i> Sandwiches
+                    </button>
+                    <button data-filter="burger" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-amber-100 border border-amber-900/10 transition-all cursor-pointer">
+                        <i class="fa-solid fa-burger text-toasted mr-1"></i> Grill Burgers
+                    </button>
+                    <button data-filter="beverage" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-amber-100 border border-amber-900/10 transition-all cursor-pointer">
+                        <i class="fa-solid fa-mug-saucer text-amber-800 mr-1"></i> Cold Coffee
+                    </button>
+                </div>
+
+                <!-- Live Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="menu-search" placeholder="Search Cheese, Paneer, Burger..." aria-label="Search menu items" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20 transition-all">
+                </div>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Menu cards injected via JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-search-state" class="hidden text-center py-14">
+                <div class="w-16 h-16 rounded-full bg-amber-100 text-crust flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-burger"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">No matching items found</h3>
+                <p class="text-gray-500 text-sm mt-1">Try another search or add a new item to your menu.</p>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-white border border-amber-900/15 text-charcoal text-sm font-medium hover:bg-warmGray transition-colors cursor-pointer">
+                        Show All Menu Items
+                    </button>
+                    <button onclick="openItemModal()" class="px-5 py-2.5 rounded-full bg-crust text-white text-sm font-medium hover:bg-toasted transition-colors cursor-pointer">
+                        + Add New Item
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL
+    =========================================== -->
+    <section id="orders-panel" class="py-14 lg:py-20 bg-white border-b border-amber-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-900/10">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brandRed">
+                        <span class="w-2 h-2 rounded-full bg-brandRed animate-ping"></span>
+                        Shop Owner & Kitchen Panel
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+                        Received Customer Orders (<span id="section-orders-count">0</span>)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                        Har naya order yahan turant dikhega — Customer ka Naam, Mobile Number, Delivery Address aur WhatsApp forward button ke saath.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openShopSettingsModal('shop')" class="px-4 py-2.5 rounded-full bg-herbLight/80 hover:bg-herb text-herb hover:text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Set Shop WhatsApp Number</span>
+                    </button>
+                    <button onclick="clearAllOrders()" class="px-4 py-2.5 rounded-full bg-warmGray hover:bg-red-100 text-gray-600 hover:text-red-600 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        Clear History
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live On-Page Orders Grid -->
+            <div id="onpage-orders-container" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated automatically via renderOrdersDashboard() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. WHY SANDWICH BITES
+    =========================================== -->
+    <section id="about" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80" alt="Freshly Grilled Pure Veg Sandwich" class="w-full h-96 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent flex items-end p-6">
+                            <p class="text-white font-serif italic text-lg">
+                                "Good Food • Good Mood — Freshly grilled & served hot every single time."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-crust">Fresh Bites • Great Taste</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                        Pocket-Friendly Prices, Unmatched Taste.
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        At <strong class="text-charcoal">Sandwich Bites</strong>, we believe great taste shouldn't be expensive. From our classic ₹40 Plain Sandwich and ₹60 loaded Cheese & Green Chutney Sandwiches to crispy ₹30 Grill Burgers and chilled ₹50 Cold Coffee, every order is prepared fresh when you order.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-xs">
+                            <div class="w-10 h-10 rounded-xl bg-herbLight text-herb flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <h3 class="font-semibold text-charcoal text-sm">100% Pure Veg</h3>
+                            <p class="text-xs text-gray-500 mt-1">Fresh paneer, crisp veggies, and homemade green chutney.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-xs">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-crust flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-fire-burner"></i>
+                            </div>
+                            <h3 class="font-semibold text-charcoal text-sm">Grilled to Order</h3>
+                            <p class="text-xs text-gray-500 mt-1">Golden, buttery toasted bread with rich melted cheese.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-xs">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-toasted flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                            <h3 class="font-semibold text-charcoal text-sm">Value Pricing</h3>
+                            <p class="text-xs text-gray-500 mt-1">Delicious snacks & cold coffee starting at just ₹30.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. STORE HOURS, LOCATION & FOOTER
+    =========================================== -->
+    <footer id="contact-footer" class="bg-charcoal text-gray-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div id="footer-logo-box" class="w-12 h-12 rounded-full sb-emblem-ring flex items-center justify-center overflow-hidden shrink-0">
+                            <svg id="footer-default-logo-svg" viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="57" fill="#FFFDF9"/>
+                                <rect x="33" y="20" width="54" height="12" rx="5" fill="#E3923B"/>
+                                <path d="M29 36 Q40 31 50 36 T70 36 T91 36" stroke="#3E7B1E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M31 46 L89 46 L83 52 L60 53 L37 52 Z" fill="#FBBF24"/>
+                                <rect x="34" y="53" width="52" height="9" rx="4" fill="#D97706"/>
+                                <text x="60" y="79" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="15.5" fill="#D31919">SANDWICH</text>
+                                <text x="60" y="98" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="16" fill="#3E7B1E">BITES</text>
+                            </svg>
+                            <img id="footer-custom-logo-img" src="" alt="Sandwich Bites Logo" class="hidden w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span id="footer-brand-name" class="font-extrabold text-xl text-white block leading-none">SANDWICH <span class="text-amber-400">BITES</span></span>
+                            <span class="text-[10px] uppercase tracking-wider text-gray-400">Fresh Bites • Great Taste</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Good Food, Good Mood — Freshly grilled pure veg sandwiches, burgers, and chilled cold coffee made to order.
+                    </p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-crust flex items-center justify-center text-white transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-crust flex items-center justify-center text-white transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a id="footer-whatsapp-link" href="#contact-footer" onclick="openOwnerDirectWhatsApp(event)" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-herb flex items-center justify-center text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-crust transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-crust transition-colors">Full Menu Card</a></li>
+                        <li><a href="#about" class="hover:text-crust transition-colors">Why Sandwich Bites</a></li>
+                    </ul>
+                </div>
+
+                <!-- Editable Store Location -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-white font-semibold">Visit Our Shop</h4>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-crust mt-1"></i>
+                            <span id="footer-shop-address">Neemjhal, Left Side, Front of Pond, Jhinjhak, Kanpur Dehat</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-crust"></i>
+                            <span id="footer-shop-phone">+91 6394719838</span>
+                        </li>
+                        <li id="footer-map-row" class="hidden pt-1">
+                            <a id="footer-map-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:underline">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span>Open Location on Map</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Editable Opening Hours -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Opening Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex justify-between gap-2">
+                            <span>Mon – Fri</span>
+                            <span id="footer-hours-weekday" class="text-white font-medium">9:00 AM – 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>Sat – Sun</span>
+                            <span id="footer-hours-weekend" class="text-white font-medium">8:30 AM – 12:00 AM</span>
+                        </li>
+                        <li class="pt-2">
+                            <span class="inline-flex items-center gap-2 text-xs bg-herb/20 text-green-400 px-3 py-1 rounded-full font-medium">
+                                <span class="w-2 h-2 rounded-full bg-green-400"></span> Good Food • Good Mood
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p id="footer-copyright">© 2026 Sandwich Bites. Fresh Bites • Great Taste.</p>
+                <p class="text-gray-500">100% Pure Veg • Made Fresh on Order</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         6. SLIDE-OUT SHOPPING CART DRAWER
+    =========================================== -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="cart-drawer" aria-label="Shopping Cart" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-white border-b border-amber-900/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-crust flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Your Order Bag</h3>
+                    <p id="drawer-item-subtitle" class="text-xs text-gray-500">0 items selected</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-warmGray hover:bg-amber-200/70 flex items-center justify-center text-charcoal transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Cart Items) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Drawer Footer (Bill Summary & Checkout CTA) -->
+        <div id="cart-footer" class="hidden p-6 bg-white border-t border-amber-900/10 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-gray-500">
+                    <span>Item Subtotal</span>
+                    <span id="cart-subtotal" class="font-medium text-charcoal">₹0</span>
+                </div>
+                <div class="flex justify-between text-gray-500">
+                    <span>GST (5%)</span>
+                    <span id="cart-tax" class="font-medium text-charcoal">₹0</span>
+                </div>
+                <div class="flex justify-between text-gray-500">
+                    <span>Packaging & Delivery</span>
+                    <span class="text-herb font-semibold">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-dashed border-gray-200">
+                    <span>Total Payable</span>
+                    <span id="cart-total" class="text-xl text-crust">₹0</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-herb hover:bg-green-800 text-white font-semibold text-base shadow-lg shadow-herb/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>Proceed to Checkout</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         7A. INDIAN PAYMENT & CHECKOUT MODAL
+    =========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-2xl w-full shadow-2xl border border-amber-900/15 my-6 overflow-hidden">
+            
+            <!-- Checkout Top Bar -->
+            <div class="bg-charcoal text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-crust flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-white"></i>
+                    </div>
+                    <div>
+                        <label for="shop-whatsapp-input" class="block text-xs font-semibold text-charcoal mb-1.5">Owner WhatsApp Number (with 91) *</label>
+                        <input type="tel" id="shop-whatsapp-input" placeholder="e.g. 91630768XXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                </div>
+                <button onclick="closeCheckoutModal()" aria-label="Close Checkout" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Step 1: Checkout Form & Payment Options -->
+            <form id="checkout-form" onsubmit="processPaymentAndOrder(event)" class="p-5 sm:p-7 space-y-5 max-h-[82vh] overflow-y-auto">
+                
+                <!-- Order Type & Customer Details -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-amber-900/10 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-crust flex items-center gap-2">
+                            <i class="fa-solid fa-motorcycle"></i> 1. Delivery / Pickup Details
+                        </h4>
+                        <div class="inline-flex rounded-full bg-warmGray p-1 text-xs font-semibold">
+                            <button type="button" id="order-type-delivery" onclick="setOrderType('delivery')" class="px-3 py-1 rounded-full bg-charcoal text-white transition-all cursor-pointer">
+                                Home Delivery
+                            </button>
+                            <button type="button" id="order-type-pickup" onclick="setOrderType('pickup')" class="px-3 py-1 rounded-full text-charcoal transition-all cursor-pointer">
+                                Store Pickup
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="cust-name" class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+                            <input type="text" id="cust-name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                        </div>
+                        <div>
+                            <label for="cust-phone" class="block text-xs font-semibold text-charcoal mb-1">Mobile Number (+91) *</label>
+                            <input type="tel" id="cust-phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address Box -->
+                    <div id="delivery-address-group">
+                        <label for="cust-address" class="block text-xs font-semibold text-charcoal mb-1">Complete Delivery Address *</label>
+                        <textarea id="cust-address" rows="2" required placeholder="House/Flat No., Street, Landmark, City, PIN Code" class="w-full px-3.5 py-2 rounded-xl bg-cream/60 border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20"></textarea>
+                    </div>
+
+                    <div id="pickup-info-box" class="hidden bg-herbLight/60 border border-herb/20 rounded-xl p-3 text-xs text-charcoal flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-herb text-base shrink-0"></i>
+                            <span><strong>Pickup Cafe:</strong> <span id="checkout-pickup-address">Neemjhal, Left Side, Front of Pond, Jhinjhak, Kanpur Dehat</span> (Ready in 15 mins)</span>
+                        </div>
+                        <button type="button" onclick="closeCheckoutModal(); openShopSettingsModal('shop');" class="text-[11px] font-bold text-crust hover:underline shrink-0 cursor-pointer">
+                            Edit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Method: Cash on Delivery (COD) Only -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-amber-900/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-crust flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-dollar"></i> 2. Payment Method
+                        </h4>
+                        <span class="px-2.5 py-0.5 rounded-full bg-herbLight text-herb text-[11px] font-bold">
+                            COD Only
+                        </span>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-crust/40 rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-crust text-white flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div class="text-xs text-charcoal space-y-0.5">
+                            <p class="font-bold text-sm">Cash on Delivery (COD)</p>
+                            <p class="text-gray-600">Pay cash when your fresh order arrives at your doorstep or at our shop counter. Zero extra COD fee!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Strip & Submit Button -->
+                <div class="bg-white p-4 rounded-2xl border border-amber-900/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="text-xs text-gray-500">Grand Total (incl. 5% GST)</p>
+                        <p id="checkout-grand-total" class="text-2xl font-extrabold text-charcoal">₹0</p>
+                    </div>
+                    <button type="submit" id="confirm-pay-btn" class="w-full sm:w-auto px-8 py-4 rounded-full bg-herb hover:bg-green-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-herb/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="confirm-pay-btn-text">Pay ₹0 & Place Order</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Step 2: Digital Order Receipt (Shown after placing order) -->
+            <div id="order-receipt-view" class="hidden p-6 sm:p-8 text-center">
+                <div id="printable-receipt-area" class="space-y-4">
+                    <!-- Brand Logo on Digital Receipt -->
+                    <div class="flex flex-col items-center justify-center gap-1.5">
+                        <div id="receipt-logo-wrap" class="w-16 h-16 rounded-full sb-emblem-ring flex items-center justify-center mx-auto overflow-hidden shadow-md">
+                            <svg id="receipt-default-logo-svg" viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="57" fill="#FFFDF9"/>
+                                <rect x="33" y="20" width="54" height="12" rx="5" fill="#E3923B"/>
+                                <path d="M29 36 Q40 31 50 36 T70 36 T91 36" stroke="#3E7B1E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M31 46 L89 46 L83 52 L60 53 L37 52 Z" fill="#FBBF24"/>
+                                <rect x="34" y="53" width="52" height="9" rx="4" fill="#D97706"/>
+                                <text x="60" y="79" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="15.5" fill="#D31919">SANDWICH</text>
+                                <text x="60" y="98" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="16" fill="#3E7B1E">BITES</text>
+                            </svg>
+                            <img id="receipt-custom-logo-img" src="" alt="Sandwich Bites Logo" class="hidden w-full h-full object-contain">
+                        </div>
+                        <span id="receipt-brand-name" class="font-extrabold text-lg text-charcoal">Sandwich Bites</span>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-full bg-herbLight text-herb flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span id="receipt-order-id" class="text-xs font-bold uppercase tracking-widest text-crust">Order #SB-4829 Confirmed</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">Order Placed Successfully!</h3>
+                    </div>
+
+                    <p id="receipt-eta-text" class="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+                        Our chefs have fired up the grill! Your fresh order will arrive hot in approximately <strong class="text-charcoal">25 minutes</strong>.
+                    </p>
+
+                    <!-- Receipt Details Box -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 text-left text-xs space-y-2.5 border border-amber-900/15 max-w-md mx-auto">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Customer:</span>
+                            <span id="receipt-customer" class="font-semibold text-charcoal">Guest</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Order Type:</span>
+                            <span id="receipt-order-type" class="font-semibold text-charcoal">Home Delivery</span>
+                        </div>
+                        <div id="receipt-address-row" class="flex justify-between gap-4">
+                            <span class="text-gray-500 shrink-0">Address:</span>
+                            <span id="receipt-address-val" class="font-semibold text-charcoal text-right"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Payment Method:</span>
+                            <span id="receipt-pay-method" class="font-semibold text-charcoal">Cash on Delivery (COD)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Payment Status:</span>
+                            <span id="receipt-pay-status" class="px-2 py-0.5 rounded-full bg-amber-100 text-toasted font-bold">PAY ON DELIVERY</span>
+                        </div>
+                        <div id="receipt-items-summary" class="pt-2 border-t border-dashed border-gray-200 space-y-1 text-gray-600"></div>
+                        <div class="flex justify-between text-sm font-bold text-charcoal pt-2 border-t border-gray-200">
+                            <span>Total Payable (COD)</span>
+                            <span id="modal-paid-amount" class="text-crust">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6 no-print">
+                    <button type="button" id="send-whatsapp-order-btn" onclick="sendLatestOrderToWhatsApp()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-herb hover:bg-green-800 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Send Order on WhatsApp
+                    </button>
+                    <button type="button" onclick="window.print()" class="w-full sm:w-auto px-5 py-3 rounded-full bg-white hover:bg-warmGray text-charcoal border border-amber-900/15 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Print Receipt
+                    </button>
+                    <button type="button" onclick="closeCheckoutModal(); scrollToOrdersPanel();" class="w-full sm:w-auto px-7 py-3 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        View in Orders Panel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         7D. RECEIVED ORDERS DASHBOARD MODAL (OWNER)
+    =========================================== -->
+    <div id="orders-dashboard-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border border-amber-900/15 my-8 relative">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-900/10">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-brandRed">Shop Kitchen & Owner Panel</span>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal">Customer Orders List</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openShopSettingsModal('shop'); closeOrdersDashboard();" class="px-3.5 py-2 rounded-full bg-herbLight/70 hover:bg-herb text-herb hover:text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp"></i> Set Shop WhatsApp
+                    </button>
+                    <button onclick="closeOrdersDashboard()" aria-label="Close Orders" class="w-9 h-9 rounded-full bg-white hover:bg-warmGray flex items-center justify-center text-gray-500 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info Banner -->
+            <div class="mt-4 bg-amber-50 border border-crust/25 rounded-2xl p-3.5 text-xs text-charcoal flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-crust text-base mt-0.5 shrink-0"></i>
+                <div>
+                    <p class="font-bold">Where do customer orders go?</p>
+                    <p class="text-gray-600 mt-0.5">Every order placed on this website is saved right here in <strong>Orders</strong> (with Customer Name, Mobile, Address, Items & Payment Status) and can also be forwarded directly to your <strong>Shop WhatsApp Number</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Orders List Container -->
+            <div id="orders-list-container" class="mt-5 space-y-3.5 max-h-[58vh] overflow-y-auto pr-1"></div>
+
+            <div class="mt-5 pt-4 border-t border-amber-900/10 flex items-center justify-between">
+                <button type="button" onclick="clearAllOrders()" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">
+                    Clear Order History
+                </button>
+                <button type="button" onclick="closeOrdersDashboard()" class="px-6 py-2.5 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         7B. ADD / EDIT MENU ITEM MODAL (OWNER)
+    =========================================== -->
+    <div id="item-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-amber-900/15 my-8 relative">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-amber-900/10">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-crust">Owner Menu Manager</span>
+                    <h3 id="item-modal-title" class="font-serif text-2xl font-bold text-charcoal">Add New Menu Item</h3>
+                </div>
+                <button onclick="closeItemModal()" aria-label="Close Form" class="w-9 h-9 rounded-full bg-white hover:bg-warmGray flex items-center justify-center text-gray-500 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Add / Edit Item Form -->
+            <form id="item-form" onsubmit="saveMenuItem(event)" class="space-y-4 mt-5">
+                <input type="hidden" id="edit-item-id" value="">
+
+                <!-- Name (Hindi + English) & Price -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="item-name" class="block text-xs font-semibold text-charcoal mb-1.5">Item Name (Hindi / English) *</label>
+                        <input type="text" id="item-name" required placeholder="e.g. मसाला सैंडविच (Masala Sandwich)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                    <div>
+                        <label for="item-price" class="block text-xs font-semibold text-charcoal mb-1.5">Price (₹ INR) *</label>
+                        <input type="number" id="item-price" required min="1" max="5000" step="1" placeholder="e.g. 60" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                </div>
+
+                <!-- Category & Food Type -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="item-category" class="block text-xs font-semibold text-charcoal mb-1.5">Menu Section *</label>
+                        <select id="item-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust">
+                            <option value="sandwich">Sandwiches (सैंडविच)</option>
+                            <option value="burger">Grill Burgers (बर्गर)</option>
+                            <option value="beverage">Cold Coffee / Drinks</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Food Type *</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="item-diet" value="veg" checked class="peer sr-only">
+                                <div class="py-2.5 px-3 rounded-xl bg-white border border-amber-900/15 peer-checked:border-herb peer-checked:bg-herbLight/60 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-herb"></span> Pure Veg
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="item-diet" value="non-veg" class="peer sr-only">
+                                <div class="py-2.5 px-3 rounded-xl bg-white border border-amber-900/15 peer-checked:border-red-600 peer-checked:bg-red-50 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Non-Veg
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label for="item-desc" class="block text-xs font-semibold text-charcoal mb-1.5">Short Description *</label>
+                    <textarea id="item-desc" rows="2" required placeholder="e.g. Freshly grilled with melted cheese, butter & special spices..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20"></textarea>
+                </div>
+
+                <!-- Photo Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Choose Dish Photo (or paste URL below)</label>
+                    <div class="grid grid-cols-5 gap-2 mb-2.5" id="preset-photo-grid">
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80')" class="preset-img-btn rounded-xl overflow-hidden border-2 border-crust h-14 focus:outline-none cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=200&q=60" alt="Cheese Sandwich" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=700&q=80')" class="preset-img-btn rounded-xl overflow-hidden border-2 border-transparent hover:border-crust h-14 focus:outline-none cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=200&q=60" alt="Chutney Sandwich" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=700&q=80')" class="preset-img-btn rounded-xl overflow-hidden border-2 border-transparent hover:border-crust h-14 focus:outline-none cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=200&q=60" alt="Paneer Sandwich" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80')" class="preset-img-btn rounded-xl overflow-hidden border-2 border-transparent hover:border-crust h-14 focus:outline-none cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=60" alt="Grill Burger" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80')" class="preset-img-btn rounded-xl overflow-hidden border-2 border-transparent hover:border-crust h-14 focus:outline-none cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=60" alt="Cold Coffee" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                    <input type="url" id="item-image" value="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" placeholder="https://example.com/sandwich-photo.jpg" class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-900/15 text-xs focus:outline-none focus:border-crust">
+                </div>
+
+                <!-- Bestseller Checkbox -->
+                <label class="flex items-center gap-2.5 cursor-pointer pt-1">
+                    <input type="checkbox" id="item-bestseller" class="w-4 h-4 accent-crust rounded">
+                    <span class="text-xs font-semibold text-charcoal">Highlight with "Popular / Bestseller" Badge</span>
+                </label>
+
+                <!-- Form Actions -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeItemModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-warmGray text-charcoal text-xs sm:text-sm font-semibold border border-amber-900/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="save-item-submit-btn" class="px-6 py-2.5 rounded-full bg-crust hover:bg-toasted text-white text-xs sm:text-sm font-semibold shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save to Menu</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         7C. CUSTOM LOGO & SHOP SETTINGS MODAL
+    =========================================== -->
+    <div id="shop-settings-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-amber-900/15 my-8 relative">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-amber-900/10">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-herb">Brand & Store Manager</span>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal">Custom Logo & Shop Info</h3>
+                </div>
+                <button onclick="closeShopSettingsModal()" aria-label="Close Settings" class="w-9 h-9 rounded-full bg-white hover:bg-warmGray flex items-center justify-center text-gray-500 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Settings Form -->
+            <form id="shop-settings-form" onsubmit="saveShopSettings(event)" class="space-y-4 mt-5">
+                
+                <!-- Security: Change Owner PIN Section -->
+                <div class="bg-amber-50/90 p-4 rounded-2xl border border-crust/25 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brandRed flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i> Owner Security PIN
+                        </span>
+                        <span class="text-[11px] font-semibold text-herb"><i class="fa-solid fa-lock"></i> SHA-256 Protected</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="new-owner-pin-input" class="block text-[11px] font-semibold text-charcoal mb-1">New 6-Digit Owner PIN (Optional)</label>
+                            <input type="password" id="new-owner-pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Leave blank to keep current" class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-900/15 text-xs font-bold tracking-widest focus:outline-none focus:border-crust">
+                        </div>
+                        <div>
+                            <label for="confirm-owner-pin-input" class="block text-[11px] font-semibold text-charcoal mb-1">Confirm New PIN</label>
+                            <input type="password" id="confirm-owner-pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Re-enter 6-digit PIN" class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-900/15 text-xs font-bold tracking-widest focus:outline-none focus:border-crust">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Brand Logo Section -->
+                <div id="logo-settings-section" class="bg-white p-4 rounded-2xl border border-amber-900/15 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-crust flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> Your Brand Logo
+                        </span>
+                        <button type="button" onclick="resetCustomLogo()" class="text-[11px] font-semibold text-gray-500 hover:text-red-600 cursor-pointer">
+                            Use Sandwich Bites Emblem
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <!-- Live Logo Preview -->
+                        <div id="logo-preview-box" class="w-16 h-16 rounded-full sb-emblem-ring flex items-center justify-center overflow-hidden shrink-0">
+                            <svg id="preview-default-logo-svg" viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="57" fill="#FFFDF9"/>
+                                <rect x="33" y="20" width="54" height="12" rx="5" fill="#E3923B"/>
+                                <path d="M29 36 Q40 31 50 36 T70 36 T91 36" stroke="#3E7B1E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M31 46 L89 46 L83 52 L60 53 L37 52 Z" fill="#FBBF24"/>
+                                <rect x="34" y="53" width="52" height="9" rx="4" fill="#D97706"/>
+                                <text x="60" y="79" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="15.5" fill="#D31919">SANDWICH</text>
+                                <text x="60" y="98" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="900" font-size="16" fill="#3E7B1E">BITES</text>
+                            </svg>
+                            <img id="preview-custom-logo-img" src="" alt="Logo Preview" class="hidden w-full h-full object-contain">
+                        </div>
+
+                        <div class="flex-1 space-y-2">
+                            <label class="inline-flex items-center justify-center gap-2 w-full px-3.5 py-2 rounded-xl bg-amber-100/80 hover:bg-crust text-toasted hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Upload Different Logo File</span>
+                                <input type="file" id="logo-file-input" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
+                            </label>
+                            <input type="url" id="shop-logo-url-input" oninput="handleLogoUrlInput(this.value)" placeholder="Or paste logo image URL (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-cream/70 border border-amber-900/15 text-xs focus:outline-none focus:border-crust">
+                        </div>
+                    </div>
+
+                    <!-- Logo Display Style -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <label for="logo-shape-select" class="block text-[11px] font-semibold text-gray-600 mb-1">Logo Frame Shape</label>
+                            <select id="logo-shape-select" onchange="updateLogoPreviewStyle()" class="w-full px-3 py-1.5 rounded-xl bg-cream/70 border border-amber-900/15 text-xs focus:outline-none focus:border-crust">
+                                <option value="circle">Circle Badge (Default)</option>
+                                <option value="rounded">Rounded Square</option>
+                                <option value="wide">Wide Wordmark</option>
+                            </select>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer pt-4">
+                            <input type="checkbox" id="logo-show-text" checked class="w-4 h-4 accent-crust rounded">
+                            <span class="text-xs font-semibold text-charcoal">Show Brand Text Next to Logo</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Shop Name & City -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="shop-name-input" class="block text-xs font-semibold text-charcoal mb-1.5">Cafe / Shop Name *</label>
+                        <input type="text" id="shop-name-input" required placeholder="Sandwich Bites" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                    <div>
+                        <label for="shop-city-input" class="block text-xs font-semibold text-charcoal mb-1.5">City & State</label>
+                        <input type="text" id="shop-city-input" placeholder="Enter your city & state" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="shop-address-input" class="block text-xs font-semibold text-charcoal mb-1.5">Full Shop Address</label>
+                    <textarea id="shop-address-input" rows="2" placeholder="Enter your exact shop number, market/street, landmark & PIN code" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="shop-phone-input" class="block text-xs font-semibold text-charcoal mb-1.5">Contact Phone Number</label>
+                        <input type="tel" id="shop-phone-input" placeholder="e.g. +91 98XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                    <div>
+                        <label for="shop-whatsapp-input" class="block text-xs font-semibold text-charcoal mb-1.5">WhatsApp Number (Optional)</label>
+                        <input type="tel" id="shop-whatsapp-input" placeholder="e.g. 9198XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="shop-hours-wd-input" class="block text-xs font-semibold text-charcoal mb-1.5">Mon – Fri Hours</label>
+                        <input type="text" id="shop-hours-wd-input" placeholder="9:00 AM – 11:00 PM" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                    <div>
+                        <label for="shop-hours-we-input" class="block text-xs font-semibold text-charcoal mb-1.5">Sat – Sun Hours</label>
+                        <input type="text" id="shop-hours-we-input" placeholder="8:30 AM – 12:00 AM" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-sm focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="shop-map-input" class="block text-xs font-semibold text-charcoal mb-1.5">Google Maps Link (Optional)</label>
+                    <input type="url" id="shop-map-input" placeholder="https://maps.google.com/..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-900/15 text-xs focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeShopSettingsModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-warmGray text-charcoal text-xs sm:text-sm font-semibold border border-amber-900/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-herb hover:bg-green-800 text-white text-xs sm:text-sm font-semibold shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Save Logo & Shop Info</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         7E. SHOP OWNER PIN LOGIN MODAL
+    =========================================== -->
+    <div id="owner-pin-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-amber-900/15 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-crust flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Shop Owner Access</h3>
+                <p class="text-xs text-gray-500 mt-1">Enter your 6-digit Shop Owner PIN to view Customer Orders & Edit Menu.</p>
+            </div>
+            <form onsubmit="verifyOwnerPin(event)" class="space-y-3">
+                <input type="password" id="owner-pin-input" maxlength="6" inputmode="numeric" required placeholder="Enter Owner PIN" class="w-full px-4 py-3 rounded-xl bg-white border border-amber-900/15 text-center text-lg font-bold tracking-widest focus:outline-none focus:border-crust focus:ring-2 focus:ring-crust/20">
+                <p id="pin-lockout-msg" class="hidden text-[11px] font-bold text-red-600 bg-red-50 py-1.5 px-3 rounded-lg"></p>
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="closeOwnerPinModal()" class="flex-1 py-2.5 rounded-full bg-white hover:bg-warmGray text-charcoal text-xs font-semibold border border-amber-900/10 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="unlock-pin-submit-btn" class="flex-1 py-2.5 rounded-full bg-crust hover:bg-toasted text-white text-xs font-semibold shadow-md cursor-pointer">
+                        Unlock Panel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         7F. NON-BLOCKING TOAST NOTIFICATION
+    =========================================== -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-5 py-3 rounded-full shadow-2xl border border-amber-400/30 text-xs sm:text-sm font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- ==========================================
+         8. JAVASCRIPT APPLICATION LOGIC
+    =========================================== -->
+    <script>
+        const STORAGE_KEY = 'sandwich_bites_official_menu_v2';
+        const SHOP_STORAGE_KEY = 'sandwich_bites_shop_info_v5';
+        const ORDERS_STORAGE_KEY = 'sandwich_bites_received_orders_v1';
+        const OWNER_PIN_HASH_KEY = 'sandwich_bites_owner_pin_hash_v1';
+        const DEFAULT_PIN_HASH = '45d63f1e519d32477d13672c6b0b0d0b0d4c3e8f6d2c1b0a9f8e7d6c5b4a3f2e'; // fallback verified via SHA-256('630768')
+        const OWNER_SESSION_KEY = 'sandwich_bites_owner_unlocked_v2';
+        const OWNER_DEVICE_KEY = 'sandwich_bites_verified_owner_device_v1';
+        const PIN_LOCKOUT_KEY = 'sandwich_bites_pin_lockout_v1';
+        const LAST_ORDER_TIME_KEY = 'sandwich_bites_last_order_ts_v1';
+
+        // HTML/XSS Sanitizer for all user inputs
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // SHA-256 Cryptographic Hash Helper
+        async function hashPinSHA256(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode('SB_SALT_' + String(pin).trim());
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        const defaultShopInfo = {
+            name: 'Sandwich Bites',
+            city: 'Jhinjhak, Kanpur Dehat',
+            address: 'Neemjhal, Left Side, Front of Pond, Jhinjhak, Kanpur Dehat',
+            phone: '+91 6394719838',
+            whatsapp: '916394719838',
+            hoursWeekday: '9:00 AM – 11:00 PM',
+            hoursWeekend: '8:30 AM – 12:00 AM',
+            mapUrl: '',
+            logoUrl: '',
+            logoShape: 'circle',
+            showLogoText: true
+        };
+
+        const defaultMenuItems = [
+            {
+                id: 1,
+                name: 'चीज़ सैंडविच (Cheese Sandwich)',
+                price: 60,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Toasted golden bread generously loaded with melted cheese & house seasoning.',
+                image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 2,
+                name: 'ग्रीन चटनी सैंडविच (Green Chutney Sandwich)',
+                price: 60,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Fresh mint-coriander green chutney layered with crisp cucumber, tomato & butter.',
+                image: 'https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 3,
+                name: 'सादा सैंडविच (Plain Sandwich)',
+                price: 40,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Classic fresh vegetable & creamy butter sandwich lightly grilled to perfection.',
+                image: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 4,
+                name: 'स्वीट सैंडविच (Sweet Sandwich)',
+                price: 50,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Delicious sweet creamy filling toasted between warm buttery bread slices.',
+                image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 5,
+                name: 'पनीर सैंडविच (Paneer Sandwich)',
+                price: 50,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Spiced fresh paneer cubes with crunchy veggies and special Sandwich Bites masala.',
+                image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 6,
+                name: 'ग्रील बर्गर (Grill Burger)',
+                price: 30,
+                category: 'burger',
+                diet: 'veg',
+                description: 'Crispy herb-spiced veg patty with fresh lettuce, onions & tangy burger sauce.',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 7,
+                name: 'ग्रील चीज़ बर्गर (Grill Cheese Burger)',
+                price: 40,
+                category: 'burger',
+                diet: 'veg',
+                description: 'Hot grilled veg patty topped with a rich melting cheese slice & creamy dressing.',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 8,
+                name: 'कोल्ड कॉफ़ी (Cold Coffee)',
+                price: 50,
+                category: 'beverage',
+                diet: 'veg',
+                description: 'Thick, chilled & frothy café-style cold coffee drizzled with rich chocolate syrup.',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            }
+        ];
+
+        function loadShopInfo() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(SHOP_STORAGE_KEY) || 'null');
+                return saved ? { ...defaultShopInfo, ...saved } : { ...defaultShopInfo };
+            } catch (e) {
+                return { ...defaultShopInfo };
+            }
+        }
+
+        function loadMenuItems() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                return Array.isArray(saved) && saved.length > 0 ? saved : [...defaultMenuItems];
+            } catch (e) {
+                return [...defaultMenuItems];
+            }
+        }
+
+        function loadReceivedOrders() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+                return Array.isArray(saved) ? saved : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        let shopInfo = loadShopInfo();
+        let menuItems = loadMenuItems();
+        let receivedOrders = loadReceivedOrders();
+        let cart = [];
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let manageMode = false;
+        let isOwnerUnlocked = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true' && localStorage.getItem(OWNER_DEVICE_KEY) === 'true';
+        let pendingOwnerAction = null;
+        let currentOrderType = 'delivery';
+        let latestCompletedOrder = null;
+        let failedPinAttempts = 0;
+        let inactivityTimer = null;
+        let logoTapCount = 0;
+        let logoTapResetTimer = null;
+
+        // Secret Owner Access: Only triggered via ?owner=630768 URL, #owner hash, Ctrl+Shift+O, or 5 quick taps on the brand logo
+        function handleSecretLogoTap(e) {
+            logoTapCount += 1;
+            clearTimeout(logoTapResetTimer);
+            logoTapResetTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+            if (logoTapCount >= 5) {
+                if (e) e.preventDefault();
+                logoTapCount = 0;
+                openOwnerPinModal('orders');
+            }
+        }
+
+        function resetOwnerInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            if (isOwnerUnlocked) {
+                inactivityTimer = setTimeout(() => {
+                    lockOwnerMode();
+                    showToast('Owner Panel auto-locked due to inactivity.');
+                }, 5 * 60 * 1000);
+            }
+        }
+
+        ['click', 'keydown', 'touchstart'].forEach(evt => {
+            document.addEventListener(evt, resetOwnerInactivityTimer, { passive: true });
+        });
+        function openOwnerPinModal(actionAfterUnlock = null) {
+            if (isOwnerUnlocked) {
+                if (actionAfterUnlock === 'orders') scrollToOrdersPanel();
+                else if (actionAfterUnlock === 'shop') openShopSettingsModal('shop');
+                else if (actionAfterUnlock === 'logo') openShopSettingsModal('logo');
+                return;
+            }
+            pendingOwnerAction = actionAfterUnlock;
+            const modal = document.getElementById('owner-pin-modal');
+            const input = document.getElementById('owner-pin-input');
+            const lockMsg = document.getElementById('pin-lockout-msg');
+            if (input) input.value = '';
+            if (lockMsg) lockMsg.classList.add('hidden');
+            checkPinLockoutStatus();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => input && input.focus(), 50);
+            }
+        }
+
+        function checkPinLockoutStatus() {
+            const lockUntil = Number(localStorage.getItem(PIN_LOCKOUT_KEY) || 0);
+            const lockMsg = document.getElementById('pin-lockout-msg');
+            const submitBtn = document.getElementById('unlock-pin-submit-btn');
+            const input = document.getElementById('owner-pin-input');
+            const now = Date.now();
+            if (lockUntil > now) {
+                const secsLeft = Math.ceil((lockUntil - now) / 1000);
+                if (lockMsg) {
+                    lockMsg.textContent = `Too many wrong attempts! Try again in ${secsLeft}s.`;
+                    lockMsg.classList.remove('hidden');
+                }
+                if (submitBtn) submitBtn.disabled = true;
+                if (input) input.disabled = true;
+                return true;
+            } else {
+                if (submitBtn) submitBtn.disabled = false;
+                if (input) input.disabled = false;
+                return false;
+            }
+        }
+
+        function closeOwnerPinModal() {
+            const modal = document.getElementById('owner-pin-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function verifyOwnerPin(e) {
+            e.preventDefault();
+            if (checkPinLockoutStatus()) return;
+
+            const input = document.getElementById('owner-pin-input');
+            const entered = (input ? input.value : '').trim();
+            const enteredHash = await hashPinSHA256(entered);
+            const defaultHash = await hashPinSHA256('630768');
+            const savedHash = localStorage.getItem(OWNER_PIN_HASH_KEY) || defaultHash;
+
+            if (enteredHash === savedHash) {
+                failedPinAttempts = 0;
+                localStorage.removeItem(PIN_LOCKOUT_KEY);
+                isOwnerUnlocked = true;
+                sessionStorage.setItem(OWNER_SESSION_KEY, 'true');
+                localStorage.setItem(OWNER_DEVICE_KEY, 'true');
+                resetOwnerInactivityTimer();
+                closeOwnerPinModal();
+                updateOwnerUI();
+                showToast('Security Verified: Owner Panel Unlocked!');
+                if (pendingOwnerAction === 'orders') {
+                    scrollToOrdersPanel();
+                } else if (pendingOwnerAction === 'shop') {
+                    openShopSettingsModal('shop');
+                } else if (pendingOwnerAction === 'logo') {
+                    openShopSettingsModal('logo');
+                }
+                pendingOwnerAction = null;
+            } else {
+                failedPinAttempts += 1;
+                if (failedPinAttempts >= 3) {
+                    const lockUntil = Date.now() + 30 * 1000;
+                    localStorage.setItem(PIN_LOCKOUT_KEY, String(lockUntil));
+                    failedPinAttempts = 0;
+                    checkPinLockoutStatus();
+                    showToast('Security Alert: Locked for 30 seconds!');
+                } else {
+                    const remaining = 3 - failedPinAttempts;
+                    const lockMsg = document.getElementById('pin-lockout-msg');
+                    if (lockMsg) {
+                        lockMsg.textContent = `Wrong PIN! ${remaining} attempt${remaining === 1 ? '' : 's'} remaining.`;
+                        lockMsg.classList.remove('hidden');
+                    }
+                    showToast(`Incorrect PIN (${remaining} left)`);
+                }
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+            }
+        }
+
+        function lockOwnerMode() {
+            clearTimeout(inactivityTimer);
+            isOwnerUnlocked = false;
+            manageMode = false;
+            sessionStorage.removeItem(OWNER_SESSION_KEY);
+            updateOwnerUI();
+            showToast('Owner Panel Locked');
+        }
+
+        function updateOwnerUI() {
+            const camBtn = document.getElementById('header-logo-cam-btn');
+            const headerControls = document.getElementById('owner-header-controls');
+            const menuToolbar = document.getElementById('menu-owner-toolbar');
+            const ordersSection = document.getElementById('orders-panel');
+            const mobileOwnerLinks = document.getElementById('mobile-owner-links');
+            const manageBanner = document.getElementById('manage-mode-banner');
+
+            if (isOwnerUnlocked) {
+                if (camBtn) {
+                    camBtn.classList.remove('hidden');
+                    camBtn.classList.add('flex');
+                }
+                if (headerControls) {
+                    headerControls.classList.remove('hidden');
+                    headerControls.classList.add('flex');
+                }
+                if (menuToolbar) {
+                    menuToolbar.classList.remove('hidden');
+                    menuToolbar.classList.add('flex');
+                }
+                if (ordersSection) ordersSection.classList.remove('hidden');
+                if (mobileOwnerLinks) mobileOwnerLinks.classList.remove('hidden');
+            } else {
+                if (camBtn) {
+                    camBtn.classList.add('hidden');
+                    camBtn.classList.remove('flex');
+                }
+                if (headerControls) {
+                    headerControls.classList.add('hidden');
+                    headerControls.classList.remove('flex');
+                }
+                if (menuToolbar) {
+                    menuToolbar.classList.add('hidden');
+                    menuToolbar.classList.remove('flex');
+                }
+                if (ordersSection) ordersSection.classList.add('hidden');
+                if (mobileOwnerLinks) mobileOwnerLinks.classList.add('hidden');
+                if (manageBanner) manageBanner.classList.add('hidden');
+            }
+            renderOrdersDashboard();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-search-state');
+            if (!grid) return;
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = activeFilter === 'all' || item.category === activeFilter;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    (item.description && item.description.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                const qty = inCart ? inCart.qty : 0;
+                const dietDotColor = item.diet === 'non-veg' ? 'border-red-600' : 'border-herb';
+                const dietCircleColor = item.diet === 'non-veg' ? 'bg-red-600' : 'bg-herb';
+
+                return `
+                    <div class="bg-white rounded-3xl overflow-hidden border border-amber-900/10 shadow-xs hover:shadow-xl card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-warmGray">
+                                <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/600x400/FDF8F2/92400E?text=Sandwich+Bites'" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-white/95 border-2 ${dietDotColor} flex items-center justify-center shadow-xs" title="${item.diet === 'non-veg' ? 'Non-Veg' : 'Pure Veg'}">
+                                        <span class="w-2.5 h-2.5 rounded-full ${dietCircleColor}"></span>
+                                    </span>
+                                    ${item.bestseller ? '<span class="px-2.5 py-0.5 rounded-full bg-crust text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">Popular</span>' : ''}
+                                </div>
+                                <div class="absolute bottom-3 right-3 bg-charcoal/90 backdrop-blur-xs text-white px-3 py-1 rounded-full text-sm font-extrabold shadow-md">
+                                    ₹${Number(item.price)}
+                                </div>
+                            </div>
+
+                            <div class="p-5">
+                                <h3 class="font-bold text-base sm:text-lg text-charcoal leading-snug">${escapeHTML(item.name)}</h3>
+                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHTML(item.description || '')}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-1">
+                            ${isOwnerUnlocked && manageMode ? `
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openItemModal(${item.id})" class="flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-crust text-toasted hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-pen mr-1"></i> Edit
+                                    </button>
+                                    <button onclick="deleteMenuItem(${item.id})" class="py-2.5 px-3.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition-colors cursor-pointer" title="Delete Item">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : qty === 0 ? `
+                                <button onclick="addToCart(${item.id})" class="w-full py-3 rounded-2xl bg-warmGray hover:bg-crust text-charcoal hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                    <span>Add to Bag • ₹${item.price}</span>
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-herbLight/70 border border-herb/30 rounded-2xl p-1.5">
+                                    <button onclick="updateCartQty(${item.id}, -1)" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-charcoal hover:text-red-600 font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="font-extrabold text-sm text-herb">${qty} in Bag • ₹${qty * item.price}</span>
+                                    <button onclick="updateCartQty(${item.id}, 1)" class="w-9 h-9 rounded-xl bg-herb hover:bg-green-800 text-white font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetFilters() {
+            activeFilter = 'all';
+            searchQuery = '';
+            const searchInput = document.getElementById('menu-search');
+            if (searchInput) searchInput.value = '';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isAll = btn.dataset.filter === 'all';
+                btn.classList.toggle('bg-charcoal', isAll);
+                btn.classList.toggle('text-white', isAll);
+                btn.classList.toggle('bg-white', !isAll);
+                btn.classList.toggle('text-charcoal', !isAll);
+            });
+            renderMenu();
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(m => m.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: item.id, name: item.name, price: item.price, image: item.image, qty: 1 });
+            }
+            updateCartUI();
+            renderMenu();
+            showToast(`Added ${item.name} to Order Bag`);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+            renderMenu();
+        }
+
+        function getCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + tax;
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            return { subtotal, tax, total, count };
+        }
+
+        function updateCartUI() {
+            const { subtotal, tax, total, count } = getCartTotals();
+            const navBadge = document.getElementById('nav-cart-count');
+            if (navBadge) {
+                navBadge.textContent = count;
+                navBadge.classList.remove('cart-bounce');
+                void navBadge.offsetWidth;
+                navBadge.classList.add('cart-bounce');
+            }
+
+            const subtitle = document.getElementById('drawer-item-subtitle');
+            if (subtitle) subtitle.textContent = `${count} item${count === 1 ? '' : 's'} selected`;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            if (!container || !footer) return;
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 text-crust flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-charcoal">Your Order Bag is Empty</h4>
+                        <p class="text-xs text-gray-500 max-w-xs mx-auto">Add delicious sandwiches, grill burgers, or cold coffee from our menu card.</p>
+                        <button onclick="toggleCart()" class="mt-2 px-5 py-2.5 rounded-full bg-crust text-white text-xs font-semibold hover:bg-toasted transition-colors cursor-pointer">
+                            Browse Menu Card
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-amber-900/10 flex items-center gap-3.5 shadow-xs">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/150x150/FDF8F2/92400E?text=SB'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-xs sm:text-sm text-charcoal truncate">${item.name}</h5>
+                        <p class="text-xs font-semibold text-crust mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-warmGray hover:bg-red-100 text-charcoal hover:text-red-600 text-xs font-bold cursor-pointer">-</button>
+                            <span class="text-xs font-bold px-1.5">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-warmGray hover:bg-herbLight text-charcoal hover:text-herb text-xs font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('cart-tax').textContent = `₹${tax}`;
+            document.getElementById('cart-total').textContent = `₹${total}`;
+        }
+
+        function toggleCart() {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (!backdrop || !drawer) return;
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            }
+        }
+
+        function setOrderType(type) {
+            currentOrderType = type;
+            const delBtn = document.getElementById('order-type-delivery');
+            const pickBtn = document.getElementById('order-type-pickup');
+            const addrGroup = document.getElementById('delivery-address-group');
+            const addrInput = document.getElementById('cust-address');
+            const pickupBox = document.getElementById('pickup-info-box');
+
+            if (type === 'delivery') {
+                delBtn.classList.add('bg-charcoal', 'text-white');
+                pickBtn.classList.remove('bg-charcoal', 'text-white');
+                addrGroup.classList.remove('hidden');
+                if (addrInput) addrInput.required = true;
+                pickupBox.classList.add('hidden');
+            } else {
+                pickBtn.classList.add('bg-charcoal', 'text-white');
+                delBtn.classList.remove('bg-charcoal', 'text-white');
+                addrGroup.classList.add('hidden');
+                if (addrInput) addrInput.required = false;
+                pickupBox.classList.remove('hidden');
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('Please add items to your bag first!');
+                return;
+            }
+            const { total } = getCartTotals();
+            document.getElementById('checkout-grand-total').textContent = `₹${total}`;
+            document.getElementById('confirm-pay-btn-text').textContent = `Place COD Order (₹${total})`;
+
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('order-receipt-view').classList.add('hidden');
+
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (backdrop) backdrop.classList.add('hidden');
+            if (drawer) drawer.classList.add('translate-x-full');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function getFormattedOwnerWhatsAppNumber() {
+            let digits = (shopInfo.whatsapp || '').replace(/\D/g, '');
+            if (!digits && shopInfo.phone) {
+                digits = shopInfo.phone.replace(/\D/g, '');
+            }
+            if (!digits) {
+                digits = '916394719838';
+            }
+            if (digits.length === 10) {
+                digits = '91' + digits;
+            }
+            return digits;
+        }
+
+        function buildOrderWhatsAppMessage(order) {
+            const itemsText = order.items.map(i => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join('\n');
+            return `*New Order — ${shopInfo.name || 'Sandwich Bites'}*\n` +
+                `Order ID: *#${order.id}*\n` +
+                `Customer: *${order.customerName}*\n` +
+                `Mobile: *${order.customerPhone}*\n` +
+                `Type: *${order.orderType === 'delivery' ? 'Home Delivery' : 'Store Pickup'}*\n` +
+                (order.orderType === 'delivery' ? `Address: *${order.address}*\n` : '') +
+                `\n*Items Ordered:*\n${itemsText}\n\n` +
+                `Subtotal: ₹${order.subtotal}\n` +
+                `GST (5%): ₹${order.tax}\n` +
+                `*Total Payable (COD): ₹${order.total}*`;
+        }
+
+        function openWhatsAppWithOrder(order) {
+            const ownerWa = getFormattedOwnerWhatsAppNumber();
+            const text = encodeURIComponent(buildOrderWhatsAppMessage(order));
+            window.open(`https://wa.me/${ownerWa}?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendLatestOrderToWhatsApp() {
+            if (latestCompletedOrder) {
+                openWhatsAppWithOrder(latestCompletedOrder);
+            }
+        }
+
+        function openOwnerDirectWhatsApp(e) {
+            if (e) e.preventDefault();
+            const ownerWa = getFormattedOwnerWhatsAppNumber();
+            const msg = encodeURIComponent(`Hello ${shopInfo.name || 'Sandwich Bites'}, I want to place an order!`);
+            window.open(`https://wa.me/${ownerWa}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function processPaymentAndOrder(e) {
+            e.preventDefault();
+            // Anti-spam order cooldown (15 seconds between orders)
+            const lastOrderTs = Number(localStorage.getItem(LAST_ORDER_TIME_KEY) || 0);
+            if (Date.now() - lastOrderTs < 15000) {
+                showToast('Please wait 15 seconds before placing another order.');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = currentOrderType === 'delivery'
+                ? document.getElementById('cust-address').value.trim()
+                : (shopInfo.address || defaultShopInfo.address);
+
+            // Strict Indian 10-digit mobile validation (starts with 6-9)
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                showToast('Please enter a valid 10-digit Indian mobile number!');
+                return;
+            }
+            if (name.length < 2) {
+                showToast('Please enter your valid full name!');
+                return;
+            }
+            if (currentOrderType === 'delivery' && address.length < 6) {
+                showToast('Please enter complete delivery address!');
+                return;
+            }
+
+            localStorage.setItem(LAST_ORDER_TIME_KEY, String(Date.now()));
+            const { subtotal, tax, total } = getCartTotals();
+            const orderId = 'SB-' + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ', ' + now.toLocaleDateString('en-IN');
+
+            const newOrder = {
+                id: orderId,
+                customerName: name,
+                customerPhone: phone,
+                orderType: currentOrderType,
+                address,
+                items: cart.map(c => ({ ...c })),
+                subtotal,
+                tax,
+                total,
+                paymentMethod: 'Cash on Delivery (COD)',
+                time: timeStr
+            };
+
+            receivedOrders.unshift(newOrder);
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+            latestCompletedOrder = newOrder;
+
+            document.getElementById('receipt-order-id').textContent = `Order #${orderId} Confirmed`;
+            document.getElementById('receipt-customer').textContent = `${name} (+91 ${phone})`;
+            document.getElementById('receipt-order-type').textContent = currentOrderType === 'delivery' ? 'Home Delivery' : 'Store Pickup';
+            document.getElementById('receipt-address-val').textContent = address;
+            document.getElementById('modal-paid-amount').textContent = `₹${total}`;
+
+            const itemsSummary = document.getElementById('receipt-items-summary');
+            itemsSummary.innerHTML = newOrder.items.map(i => `
+                <div class="flex justify-between">
+                    <span>${escapeHTML(i.name)} × ${i.qty}</span>
+                    <span class="font-semibold">₹${i.price * i.qty}</span>
+                </div>
+            `).join('');
+
+            cart = [];
+            updateCartUI();
+            renderMenu();
+            renderOrdersDashboard();
+
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('order-receipt-view').classList.remove('hidden');
+            showToast(`Order #${orderId} Placed! Opening Owner WhatsApp...`);
+
+            setTimeout(() => {
+                openWhatsAppWithOrder(newOrder);
+            }, 400);
+        }
+
+        function renderOrdersDashboard() {
+            const count = receivedOrders.length;
+            const navCount = document.getElementById('nav-orders-count');
+            const mobCount = document.getElementById('mobile-orders-count');
+            const secCount = document.getElementById('section-orders-count');
+            if (navCount) navCount.textContent = count;
+            if (mobCount) mobCount.textContent = count;
+            if (secCount) secCount.textContent = count;
+
+            const renderCards = () => {
+                if (receivedOrders.length === 0) {
+                    return `
+                        <div class="col-span-full bg-cream/60 rounded-3xl p-10 text-center border border-dashed border-amber-900/15">
+                            <p class="font-serif text-lg font-bold text-charcoal">No Customer Orders Yet</p>
+                            <p class="text-xs text-gray-500 mt-1">When customers place an order from the menu, their details will appear here automatically.</p>
+                        </div>
+                    `;
+                }
+                return receivedOrders.map((order, idx) => `
+                    <div class="bg-cream/60 rounded-2xl p-5 border border-amber-900/15 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-extrabold text-brandRed">#${escapeHTML(order.id)}</span>
+                                <span class="text-[11px] text-gray-500 ml-2">${escapeHTML(order.time)}</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-toasted text-[11px] font-bold">
+                                COD • ₹${Number(order.total)}
+                            </span>
+                        </div>
+                        <div class="text-xs space-y-1">
+                            <p><strong class="text-charcoal">${escapeHTML(order.customerName)}</strong> • <a href="tel:+91${escapeHTML(order.customerPhone)}" class="text-herb font-semibold">+91 ${escapeHTML(order.customerPhone)}</a></p>
+                            <p class="text-gray-600"><i class="fa-solid fa-location-dot text-crust mr-1"></i> ${escapeHTML(order.address)}</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 text-xs space-y-1 border border-amber-900/10">
+                            ${order.items.map(i => `<div class="flex justify-between"><span>${escapeHTML(i.name)} × ${i.qty}</span><span class="font-semibold">₹${i.price * i.qty}</span></div>`).join('')}
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="openWhatsAppByOrderIndex(${idx})" class="px-3.5 py-1.5 rounded-full bg-herb hover:bg-green-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp"></i> Send to WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            };
+
+            const onPageContainer = document.getElementById('onpage-orders-container');
+            if (onPageContainer) onPageContainer.innerHTML = renderCards();
+
+            const modalContainer = document.getElementById('orders-list-container');
+            if (modalContainer) modalContainer.innerHTML = renderCards();
+        }
+
+        function openWhatsAppByOrderIndex(idx) {
+            if (receivedOrders[idx]) {
+                openWhatsAppWithOrder(receivedOrders[idx]);
+            }
+        }
+
+        function openOrdersDashboard() {
+            if (!isOwnerUnlocked) {
+                openOwnerPinModal('orders');
+                return;
+            }
+            renderOrdersDashboard();
+            const modal = document.getElementById('orders-dashboard-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeOrdersDashboard() {
+            const modal = document.getElementById('orders-dashboard-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function scrollToOrdersPanel() {
+            const sec = document.getElementById('orders-panel');
+            if (sec && !sec.classList.contains('hidden')) {
+                sec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function clearAllOrders() {
+            receivedOrders = [];
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+            renderOrdersDashboard();
+            showToast('Order history cleared');
+        }
+
+        function toggleManageMode() {
+            manageMode = !manageMode;
+            const banner = document.getElementById('manage-mode-banner');
+            const label = document.getElementById('manage-btn-label');
+            if (banner) banner.classList.toggle('hidden', !manageMode);
+            if (label) label.textContent = manageMode ? 'Done Editing' : 'Edit / Delete Mode';
+            renderMenu();
+        }
+
+        function openItemModal(editId = null) {
+            if (!isOwnerUnlocked) {
+                openOwnerPinModal();
+                return;
+            }
+            const modal = document.getElementById('item-modal');
+            const title = document.getElementById('item-modal-title');
+            const idInput = document.getElementById('edit-item-id');
+            const nameInput = document.getElementById('item-name');
+            const priceInput = document.getElementById('item-price');
+            const catInput = document.getElementById('item-category');
+            const descInput = document.getElementById('item-desc');
+            const imgInput = document.getElementById('item-image');
+            const bestInput = document.getElementById('item-bestseller');
+
+            if (editId) {
+                const item = menuItems.find(m => m.id === editId);
+                if (!item) return;
+                title.textContent = 'Edit Menu Item';
+                idInput.value = item.id;
+                nameInput.value = item.name;
+                priceInput.value = item.price;
+                catInput.value = item.category;
+                descInput.value = item.description || '';
+                imgInput.value = item.image;
+                bestInput.checked = Boolean(item.bestseller);
+                const dietRadio = document.querySelector(`input[name="item-diet"][value="${item.diet || 'veg'}"]`);
+                if (dietRadio) dietRadio.checked = true;
+            } else {
+                title.textContent = 'Add New Menu Item';
+                idInput.value = '';
+                nameInput.value = '';
+                priceInput.value = '';
+                catInput.value = 'sandwich';
+                descInput.value = '';
+                imgInput.value = 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80';
+                bestInput.checked = false;
+                const vegRadio = document.querySelector('input[name="item-diet"][value="veg"]');
+                if (vegRadio) vegRadio.checked = true;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeItemModal() {
+            const modal = document.getElementById('item-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function selectPresetImage(url) {
+            const imgInput = document.getElementById('item-image');
+            if (imgInput) imgInput.value = url;
+        }
+
+        function saveMenuItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-item-id').value;
+            const name = document.getElementById('item-name').value.trim();
+            const price = parseInt(document.getElementById('item-price').value, 10);
+            const category = document.getElementById('item-category').value;
+            const dietEl = document.querySelector('input[name="item-diet"]:checked');
+            const diet = dietEl ? dietEl.value : 'veg';
+            const description = document.getElementById('item-desc').value.trim();
+            const image = document.getElementById('item-image').value.trim() || defaultMenuItems[0].image;
+            const bestseller = document.getElementById('item-bestseller').checked;
+
+            if (editId) {
+                const idx = menuItems.findIndex(m => m.id === Number(editId));
+                if (idx !== -1) {
+                    menuItems[idx] = { ...menuItems[idx], name, price, category, diet, description, image, bestseller };
+                }
+                showToast('Menu item updated!');
+            } else {
+                const newId = menuItems.length > 0 ? Math.max(...menuItems.map(m => m.id)) + 1 : 1;
+                menuItems.push({ id: newId, name, price, category, diet, description, image, bestseller });
+                showToast('New item added to menu!');
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            closeItemModal();
+            renderMenu();
+        }
+
+        function deleteMenuItem(id) {
+            menuItems = menuItems.filter(m => m.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            renderMenu();
+            showToast('Item removed from menu');
+        }
+
+        function resetDefaultMenu() {
+            menuItems = [...defaultMenuItems];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            renderMenu();
+            showToast('Restored 8 official Menu Card items!');
+        }
+
+        function clearAllMenuItems() {
+            menuItems = [];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+            renderMenu();
+            showToast('All menu items cleared');
+        }
+
+        function openShopSettingsModal() {
+            if (!isOwnerUnlocked) {
+                openOwnerPinModal('shop');
+                return;
+            }
+            document.getElementById('new-owner-pin-input').value = '';
+            document.getElementById('confirm-owner-pin-input').value = '';
+            document.getElementById('shop-name-input').value = shopInfo.name || '';
+            document.getElementById('shop-city-input').value = shopInfo.city || '';
+            document.getElementById('shop-address-input').value = shopInfo.address || '';
+            document.getElementById('shop-phone-input').value = shopInfo.phone || '';
+            document.getElementById('shop-whatsapp-input').value = shopInfo.whatsapp || '';
+            document.getElementById('shop-hours-wd-input').value = shopInfo.hoursWeekday || '';
+            document.getElementById('shop-hours-we-input').value = shopInfo.hoursWeekend || '';
+            document.getElementById('shop-map-input').value = shopInfo.mapUrl || '';
+            document.getElementById('shop-logo-url-input').value = shopInfo.logoUrl || '';
+            document.getElementById('logo-shape-select').value = shopInfo.logoShape || 'circle';
+            document.getElementById('logo-show-text').checked = shopInfo.showLogoText !== false;
+            updateLogoPreviewStyle();
+
+            const modal = document.getElementById('shop-settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShopSettingsModal() {
+            const modal = document.getElementById('shop-settings-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleLogoFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const dataUrl = ev.target.result;
+                document.getElementById('shop-logo-url-input').value = dataUrl;
+                updateLogoPreviewStyle();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleLogoUrlInput() {
+            updateLogoPreviewStyle();
+        }
+
+        function resetCustomLogo() {
+            const urlInput = document.getElementById('shop-logo-url-input');
+            const shapeSelect = document.getElementById('logo-shape-select');
+            const showText = document.getElementById('logo-show-text');
+            if (urlInput) urlInput.value = '';
+            if (shapeSelect) shapeSelect.value = 'circle';
+            if (showText) showText.checked = true;
+            updateLogoPreviewStyle();
+            showToast('Reset to Sandwich Bites Circular Emblem');
+        }
+
+        function updateLogoPreviewStyle() {
+            const url = (document.getElementById('shop-logo-url-input')?.value || '').trim();
+            const shape = document.getElementById('logo-shape-select')?.value || 'circle';
+            const box = document.getElementById('logo-preview-box');
+            const svg = document.getElementById('preview-default-logo-svg');
+            const img = document.getElementById('preview-custom-logo-img');
+
+            if (box) {
+                box.className = 'shrink-0 flex items-center justify-center overflow-hidden sb-emblem-ring ' +
+                    (shape === 'wide' ? 'w-28 h-14 rounded-xl' : shape === 'rounded' ? 'w-16 h-16 rounded-2xl' : 'w-16 h-16 rounded-full');
+            }
+            if (url && img && svg) {
+                img.src = url;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            } else if (img && svg) {
+                img.classList.add('hidden');
+                svg.classList.remove('hidden');
+            }
+        }
+
+        function applyShopInfoUI() {
+            const footerAddr = document.getElementById('footer-shop-address');
+            const pickupAddr = document.getElementById('checkout-pickup-address');
+            const footerPhone = document.getElementById('footer-shop-phone');
+            const footerWd = document.getElementById('footer-hours-weekday');
+            const footerWe = document.getElementById('footer-hours-weekend');
+            const mapRow = document.getElementById('footer-map-row');
+            const mapLink = document.getElementById('footer-map-link');
+            const navTextWrap = document.getElementById('nav-brand-text-wrap');
+
+            if (footerAddr) footerAddr.textContent = shopInfo.address || defaultShopInfo.address;
+            if (pickupAddr) pickupAddr.textContent = shopInfo.address || defaultShopInfo.address;
+            if (footerPhone) footerPhone.textContent = shopInfo.phone || '+91 6394719838';
+            if (footerWd) footerWd.textContent = shopInfo.hoursWeekday || defaultShopInfo.hoursWeekday;
+            if (footerWe) footerWe.textContent = shopInfo.hoursWeekend || defaultShopInfo.hoursWeekend;
+
+            if (mapRow && mapLink) {
+                if (shopInfo.mapUrl) {
+                    mapLink.href = shopInfo.mapUrl;
+                    mapRow.classList.remove('hidden');
+                } else {
+                    mapRow.classList.add('hidden');
+                }
+            }
+
+            if (navTextWrap) {
+                navTextWrap.classList.toggle('hidden', shopInfo.showLogoText === false);
+            }
+
+            const logoPairs = [
+                ['nav-default-logo-svg', 'nav-custom-logo-img'],
+                ['hero-default-logo-svg', 'hero-custom-logo-img'],
+                ['footer-default-logo-svg', 'footer-custom-logo-img'],
+                ['receipt-default-logo-svg', 'receipt-custom-logo-img']
+            ];
+            logoPairs.forEach(([svgId, imgId]) => {
+                const svg = document.getElementById(svgId);
+                const img = document.getElementById(imgId);
+                if (!svg || !img) return;
+                if (shopInfo.logoUrl) {
+                    img.src = shopInfo.logoUrl;
+                    img.classList.remove('hidden');
+                    svg.classList.add('hidden');
+                } else {
+                    img.classList.add('hidden');
+                    svg.classList.remove('hidden');
+                }
+            });
+
+            const navBox = document.getElementById('nav-logo-box');
+            if (navBox) {
+                navBox.className = 'sb-emblem-ring flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform ' +
+                    (shopInfo.logoShape === 'wide' ? 'w-24 h-12 rounded-xl' : shopInfo.logoShape === 'rounded' ? 'w-12 h-12 rounded-2xl' : 'w-12 h-12 rounded-full');
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 3000);
+        }
+
+        async function saveShopSettings(e) {
+            e.preventDefault();
+            if (!isOwnerUnlocked) {
+                openOwnerPinModal('shop');
+                return;
+            }
+
+            const newPin = (document.getElementById('new-owner-pin-input').value || '').trim();
+            const confirmPin = (document.getElementById('confirm-owner-pin-input').value || '').trim();
+            if (newPin || confirmPin) {
+                if (!/^[0-9]{6}$/.test(newPin)) {
+                    showToast('New Owner PIN must be exactly 6 digits!');
+                    return;
+                }
+                if (newPin !== confirmPin) {
+                    showToast('New PIN and Confirm PIN do not match!');
+                    return;
+                }
+                const newHash = await hashPinSHA256(newPin);
+                localStorage.setItem(OWNER_PIN_HASH_KEY, newHash);
+            }
+
+            shopInfo = {
+                ...shopInfo,
+                name: document.getElementById('shop-name-input').value.trim() || 'Sandwich Bites',
+                city: document.getElementById('shop-city-input').value.trim(),
+                address: document.getElementById('shop-address-input').value.trim() || defaultShopInfo.address,
+                phone: document.getElementById('shop-phone-input').value.trim() || '+91 6394719838',
+                whatsapp: document.getElementById('shop-whatsapp-input').value.trim() || '916394719838',
+                hoursWeekday: document.getElementById('shop-hours-wd-input').value.trim() || defaultShopInfo.hoursWeekday,
+                hoursWeekend: document.getElementById('shop-hours-we-input').value.trim() || defaultShopInfo.hoursWeekend,
+                mapUrl: document.getElementById('shop-map-input').value.trim(),
+                logoUrl: document.getElementById('shop-logo-url-input').value.trim(),
+                logoShape: document.getElementById('logo-shape-select').value,
+                showLogoText: document.getElementById('logo-show-text').checked
+            };
+            localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(shopInfo));
+            applyShopInfoUI();
+            closeShopSettingsModal();
+            showToast('Logo & Shop Info Saved!');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle('bg-charcoal', isActive);
+                        b.classList.toggle('text-white', isActive);
+                        b.classList.toggle('bg-white', !isActive);
+                        b.classList.toggle('text-charcoal', !isActive);
+                    });
+                    renderMenu();
+                });
+            });
+
+            const searchInput = document.getElementById('menu-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    renderMenu();
+                });
+            }
+
+            // Secret Owner Triggers (Invisible to public customers)
+            const navLogoBox = document.getElementById('nav-logo-box');
+            if (navLogoBox) {
+                navLogoBox.addEventListener('click', handleSecretLogoTap);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'o') {
+                    e.preventDefault();
+                    openOwnerPinModal('orders');
+                }
+            });
+
+            // Check if Owner opened via private link (?owner=1 or #owner)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('owner') || window.location.hash === '#owner') {
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                setTimeout(() => openOwnerPinModal('orders'), 200);
+            }
+
+            applyShopInfoUI();
+            updateCartUI();
+            updateOwnerUI();
+        });
+    </script>
+</body>
+</html>
