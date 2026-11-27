@@ -1255,18 +1255,27 @@
     </div>
 
     <!-- ==========================================
-         8. JAVASCRIPT APPLICATION LOGIC
+         8. JAVASCRIPT APPLICATION LOGIC (LIVE CLOUD SYNC)
     =========================================== -->
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         const STORAGE_KEY = 'sandwich_bites_official_menu_v2';
         const SHOP_STORAGE_KEY = 'sandwich_bites_shop_info_v5';
         const ORDERS_STORAGE_KEY = 'sandwich_bites_received_orders_v1';
         const OWNER_PIN_HASH_KEY = 'sandwich_bites_owner_pin_hash_v1';
-        const DEFAULT_PIN_HASH = '45d63f1e519d32477d13672c6b0b0d0b0d4c3e8f6d2c1b0a9f8e7d6c5b4a3f2e'; // fallback verified via SHA-256('630768')
         const OWNER_SESSION_KEY = 'sandwich_bites_owner_unlocked_v2';
         const OWNER_DEVICE_KEY = 'sandwich_bites_verified_owner_device_v1';
         const PIN_LOCKOUT_KEY = 'sandwich_bites_pin_lockout_v1';
         const LAST_ORDER_TIME_KEY = 'sandwich_bites_last_order_ts_v1';
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sandwich-bites-default';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeOrders = null;
 
         // HTML/XSS Sanitizer for all user inputs
         function escapeHTML(str) {
@@ -1426,7 +1435,77 @@
         let logoTapCount = 0;
         let logoTapResetTimer = null;
 
-        // Secret Owner Access: Only triggered via ?owner=630768 URL, #owner hash, Ctrl+Shift+O, or 5 quick taps on the brand logo
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                startLiveOrdersListener();
+            } catch (err) {
+                console.error('Cloud sync initialization failed, falling back to local storage:', err);
+            }
+        }
+
+        function startLiveOrdersListener() {
+            if (!db || !currentUser) return;
+            if (unsubscribeOrders) unsubscribeOrders();
+
+            const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+            unsubscribeOrders = onSnapshot(ordersCol, (snapshot) => {
+                const cloudOrders = [];
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data && data.status !== 'completed') {
+                        let parsedItems = [];
+                        try {
+                            parsedItems = typeof data.itemsJson === 'string' ? JSON.parse(data.itemsJson) : (data.items || []);
+                        } catch (e) {
+                            parsedItems = [];
+                        }
+                        cloudOrders.push({
+                            docId: docSnap.id,
+                            id: data.id || 'SB-0000',
+                            customerName: data.customerName || 'Customer',
+                            customerPhone: data.customerPhone || '',
+                            orderType: data.orderType || 'delivery',
+                            address: data.address || '',
+                            items: parsedItems,
+                            subtotal: Number(data.subtotal || 0),
+                            tax: Number(data.tax || 0),
+                            total: Number(data.total || 0),
+                            paymentMethod: data.paymentMethod || 'Cash on Delivery (COD)',
+                            time: data.time || '',
+                            createdAt: Number(data.createdAt || 0)
+                        });
+                    }
+                });
+
+                cloudOrders.sort((a, b) => b.createdAt - a.createdAt);
+                const prevCount = receivedOrders.length;
+                receivedOrders = cloudOrders;
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+                renderOrdersDashboard();
+
+                if (isOwnerUnlocked && cloudOrders.length > prevCount && prevCount !== 0) {
+                    showToast('New Customer Order Received!');
+                }
+            }, (error) => {
+                console.error('Live orders listener error:', error);
+            });
+        }
+
+        // Secret Owner Access: Only triggered via ?owner=1 URL, #owner hash, Ctrl+Shift+O, or 5 quick taps on the brand logo
         function handleSecretLogoTap(e) {
             logoTapCount += 1;
             clearTimeout(logoTapResetTimer);
@@ -1451,6 +1530,7 @@
         ['click', 'keydown', 'touchstart'].forEach(evt => {
             document.addEventListener(evt, resetOwnerInactivityTimer, { passive: true });
         });
+
         function openOwnerPinModal(actionAfterUnlock = null) {
             if (isOwnerUnlocked) {
                 if (actionAfterUnlock === 'orders') scrollToOrdersPanel();
@@ -1825,40 +1905,60 @@
             const pickupBox = document.getElementById('pickup-info-box');
 
             if (type === 'delivery') {
-                delBtn.classList.add('bg-charcoal', 'text-white');
-                pickBtn.classList.remove('bg-charcoal', 'text-white');
-                addrGroup.classList.remove('hidden');
+                if (delBtn) {
+                    delBtn.classList.add('bg-charcoal', 'text-white');
+                    delBtn.classList.remove('text-charcoal');
+                }
+                if (pickBtn) {
+                    pickBtn.classList.remove('bg-charcoal', 'text-white');
+                    pickBtn.classList.add('text-charcoal');
+                }
+                if (addrGroup) addrGroup.classList.remove('hidden');
                 if (addrInput) addrInput.required = true;
-                pickupBox.classList.add('hidden');
+                if (pickupBox) pickupBox.classList.add('hidden');
             } else {
-                pickBtn.classList.add('bg-charcoal', 'text-white');
-                delBtn.classList.remove('bg-charcoal', 'text-white');
-                addrGroup.classList.add('hidden');
+                if (pickBtn) {
+                    pickBtn.classList.add('bg-charcoal', 'text-white');
+                    pickBtn.classList.remove('text-charcoal');
+                }
+                if (delBtn) {
+                    delBtn.classList.remove('bg-charcoal', 'text-white');
+                    delBtn.classList.add('text-charcoal');
+                }
+                if (addrGroup) addrGroup.classList.add('hidden');
                 if (addrInput) addrInput.required = false;
-                pickupBox.classList.remove('hidden');
+                if (pickupBox) pickupBox.classList.remove('hidden');
             }
         }
 
         function openCheckoutModal() {
             if (cart.length === 0) {
-                showToast('Please add items to your bag first!');
+                showToast('Please add items to your Order Bag first!');
                 return;
             }
             const { total } = getCartTotals();
-            document.getElementById('checkout-grand-total').textContent = `₹${total}`;
-            document.getElementById('confirm-pay-btn-text').textContent = `Place COD Order (₹${total})`;
+            const grandTotalEl = document.getElementById('checkout-grand-total');
+            const payBtnTextEl = document.getElementById('confirm-pay-btn-text');
+            if (grandTotalEl) grandTotalEl.textContent = `₹${total}`;
+            if (payBtnTextEl) payBtnTextEl.textContent = `Place COD Order (₹${total})`;
 
-            document.getElementById('checkout-form').classList.remove('hidden');
-            document.getElementById('order-receipt-view').classList.add('hidden');
+            const checkoutForm = document.getElementById('checkout-form');
+            const receiptView = document.getElementById('order-receipt-view');
+            if (checkoutForm) checkoutForm.classList.remove('hidden');
+            if (receiptView) receiptView.classList.add('hidden');
 
-            const backdrop = document.getElementById('cart-backdrop');
+            setOrderType(currentOrderType || 'delivery');
+
             const drawer = document.getElementById('cart-drawer');
-            if (backdrop) backdrop.classList.add('hidden');
-            if (drawer) drawer.classList.add('translate-x-full');
+            if (drawer && !drawer.classList.contains('translate-x-full')) {
+                toggleCart();
+            }
 
             const modal = document.getElementById('checkout-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function closeCheckoutModal() {
@@ -1869,7 +1969,7 @@
             }
         }
 
-        function processPaymentAndOrder(e) {
+        async function processPaymentAndOrder(e) {
             e.preventDefault();
             // Anti-spam order cooldown (15 seconds between orders)
             const lastOrderTs = Number(localStorage.getItem(LAST_ORDER_TIME_KEY) || 0);
@@ -1898,6 +1998,9 @@
                 return;
             }
 
+            const submitBtn = document.getElementById('confirm-pay-btn');
+            if (submitBtn) submitBtn.disabled = true;
+
             localStorage.setItem(LAST_ORDER_TIME_KEY, String(Date.now()));
             const { subtotal, tax, total } = getCartTotals();
             const orderId = 'SB-' + Math.floor(1000 + Math.random() * 9000);
@@ -1915,8 +2018,33 @@
                 tax,
                 total,
                 paymentMethod: 'Cash on Delivery (COD)',
-                time: timeStr
+                time: timeStr,
+                createdAt: Date.now()
             };
+
+            // Sync order directly to live cloud database so Owner sees it immediately across devices
+            if (db && currentUser) {
+                try {
+                    const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                    await addDoc(ordersCol, {
+                        id: newOrder.id,
+                        customerName: newOrder.customerName,
+                        customerPhone: newOrder.customerPhone,
+                        orderType: newOrder.orderType,
+                        address: newOrder.address,
+                        itemsJson: JSON.stringify(newOrder.items),
+                        subtotal: newOrder.subtotal,
+                        tax: newOrder.tax,
+                        total: newOrder.total,
+                        paymentMethod: newOrder.paymentMethod,
+                        time: newOrder.time,
+                        createdAt: newOrder.createdAt,
+                        status: 'pending'
+                    });
+                } catch (err) {
+                    console.error('Cloud order write failed:', err);
+                }
+            }
 
             receivedOrders.unshift(newOrder);
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
@@ -1941,6 +2069,7 @@
             renderMenu();
             renderOrdersDashboard();
 
+            if (submitBtn) submitBtn.disabled = false;
             document.getElementById('checkout-form').classList.add('hidden');
             document.getElementById('order-receipt-view').classList.remove('hidden');
             showToast(`Order #${orderId} Placed Successfully!`);
@@ -1960,7 +2089,7 @@
                     return `
                         <div class="col-span-full bg-cream/60 rounded-3xl p-10 text-center border border-dashed border-amber-900/15">
                             <p class="font-serif text-lg font-bold text-charcoal">No Customer Orders Yet</p>
-                            <p class="text-xs text-gray-500 mt-1">When customers place an order from the menu, their details will appear here automatically.</p>
+                            <p class="text-xs text-gray-500 mt-1">When customers place an order from any device, their details will appear here live.</p>
                         </div>
                     `;
                 }
@@ -1998,14 +2127,24 @@
             if (modalContainer) modalContainer.innerHTML = renderCards();
         }
 
-        function deleteSingleOrder(idx) {
-            if (receivedOrders[idx]) {
-                const removedId = receivedOrders[idx].id;
-                receivedOrders.splice(idx, 1);
-                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
-                renderOrdersDashboard();
-                showToast(`Order #${removedId} marked completed`);
+        async function deleteSingleOrder(idx) {
+            const target = receivedOrders[idx];
+            if (!target) return;
+            const removedId = target.id;
+
+            if (db && currentUser && target.docId) {
+                try {
+                    const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', target.docId);
+                    await updateDoc(orderRef, { status: 'completed' });
+                } catch (err) {
+                    console.error('Error marking cloud order completed:', err);
+                }
             }
+
+            receivedOrders.splice(idx, 1);
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+            renderOrdersDashboard();
+            showToast(`Order #${removedId} marked completed`);
         }
 
         function openOrdersDashboard() {
@@ -2036,7 +2175,18 @@
             }
         }
 
-        function clearAllOrders() {
+        async function clearAllOrders() {
+            if (db && currentUser) {
+                for (const order of receivedOrders) {
+                    if (order.docId) {
+                        try {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', order.docId));
+                        } catch (err) {
+                            console.error('Error clearing cloud order:', err);
+                        }
+                    }
+                }
+            }
             receivedOrders = [];
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
             renderOrdersDashboard();
@@ -2355,6 +2505,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            initCloudSync();
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     activeFilter = btn.dataset.filter;
@@ -2402,6 +2553,42 @@
             applyShopInfoUI();
             updateCartUI();
             updateOwnerUI();
+        });
+
+        // Expose functions globally for inline onclick/onsubmit attributes in HTML
+        Object.assign(window, {
+            openOwnerPinModal,
+            closeOwnerPinModal,
+            verifyOwnerPin,
+            lockOwnerMode,
+            resetFilters,
+            addToCart,
+            updateCartQty,
+            toggleCart,
+            toggleMobileMenu,
+            setOrderType,
+            openCheckoutModal,
+            closeCheckoutModal,
+            processPaymentAndOrder,
+            deleteSingleOrder,
+            openOrdersDashboard,
+            closeOrdersDashboard,
+            clearAllOrders,
+            toggleManageMode,
+            openItemModal,
+            closeItemModal,
+            selectPresetImage,
+            saveMenuItem,
+            deleteMenuItem,
+            resetDefaultMenu,
+            clearAllMenuItems,
+            openShopSettingsModal,
+            closeShopSettingsModal,
+            handleLogoFileUpload,
+            handleLogoUrlInput,
+            resetCustomLogo,
+            updateLogoPreviewStyle,
+            saveShopSettings
         });
     </script>
 </body>
