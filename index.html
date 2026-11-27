@@ -220,9 +220,9 @@
     </header>
 
     <!-- ==========================================
-         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL (OWNER ONLY)
+         2. HERO SECTION
     =========================================== -->
-    <section id="orders-panel" class="hidden py-14 lg:py-20 bg-white border-b border-amber-900/10">
+    <section id="home" class="relative overflow-hidden py-12 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
@@ -486,9 +486,9 @@
     </section>
 
     <!-- ==========================================
-         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL
+         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL (OWNER ONLY)
     =========================================== -->
-    <section id="orders-panel" class="py-14 lg:py-20 bg-white border-b border-amber-900/10">
+    <section id="orders-panel" class="hidden py-14 lg:py-20 bg-white border-b border-amber-900/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-900/10">
                 <div>
@@ -500,14 +500,14 @@
                         Received Customer Orders (<span id="section-orders-count">0</span>)
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-500 mt-1">
-                        Har naya order yahan turant dikhega — Customer ka Naam, Mobile Number, Delivery Address aur WhatsApp forward button ke saath.
+                        Har naya order seedha isi private Owner Panel me save aur display hoga — Customer ka Naam, Mobile Number, Delivery Address aur saare Items ke saath.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button onclick="openShopSettingsModal('shop')" class="px-4 py-2.5 rounded-full bg-herbLight/80 hover:bg-herb text-herb hover:text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Set Shop WhatsApp Number</span>
+                        <i class="fa-solid fa-store"></i>
+                        <span>Shop Info & PIN</span>
                     </button>
                     <button onclick="clearAllOrders()" class="px-4 py-2.5 rounded-full bg-warmGray hover:bg-red-100 text-gray-600 hover:text-red-600 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                         Clear History
@@ -613,9 +613,6 @@
                         <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-crust flex items-center justify-center text-white transition-colors">
                             <i class="fa-brands fa-facebook-f"></i>
                         </a>
-                        <a id="footer-whatsapp-link" href="#contact-footer" onclick="openOwnerDirectWhatsApp(event)" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-herb flex items-center justify-center text-white transition-colors">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
                     </div>
                 </div>
 
@@ -676,7 +673,14 @@
 
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
                 <p id="footer-copyright">© 2026 Sandwich Bites. Fresh Bites • Great Taste.</p>
-                <p class="text-gray-500">100% Pure Veg • Made Fresh on Order</p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 text-gray-400">
+                    <span>100% Pure Veg • Made Fresh on Order</span>
+                    <span class="hidden sm:inline text-gray-600">|</span>
+                    <span class="text-gray-300 font-medium">
+                        Developed by <strong class="text-amber-400">Dheeru Singh Rajawat</strong> •
+                        <a href="tel:+917518360607" class="hover:text-white transition-colors underline decoration-amber-400/50">+91 7518360607</a>
+                    </span>
+                </div>
             </div>
         </div>
     </footer>
@@ -902,14 +906,11 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6 no-print">
-                    <button type="button" id="send-whatsapp-order-btn" onclick="sendLatestOrderToWhatsApp()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-herb hover:bg-green-800 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-base"></i> Send Order on WhatsApp
-                    </button>
                     <button type="button" onclick="window.print()" class="w-full sm:w-auto px-5 py-3 rounded-full bg-white hover:bg-warmGray text-charcoal border border-amber-900/15 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-print"></i> Print Receipt
                     </button>
-                    <button type="button" onclick="closeCheckoutModal(); scrollToOrdersPanel();" class="w-full sm:w-auto px-7 py-3 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
-                        View in Orders Panel
+                    <button type="button" onclick="closeCheckoutModal()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        Done & Back to Menu
                     </button>
                 </div>
             </div>
@@ -928,7 +929,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="openShopSettingsModal('shop'); closeOrdersDashboard();" class="px-3.5 py-2 rounded-full bg-herbLight/70 hover:bg-herb text-herb hover:text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-brands fa-whatsapp"></i> Set Shop WhatsApp
+                        <i class="fa-solid fa-store"></i> Shop Settings
                     </button>
                     <button onclick="closeOrdersDashboard()" aria-label="Close Orders" class="w-9 h-9 rounded-full bg-white hover:bg-warmGray flex items-center justify-center text-gray-500 transition-colors cursor-pointer">
                         <i class="fa-solid fa-xmark text-lg"></i>
@@ -940,8 +941,8 @@
             <div class="mt-4 bg-amber-50 border border-crust/25 rounded-2xl p-3.5 text-xs text-charcoal flex items-start gap-3">
                 <i class="fa-solid fa-circle-info text-crust text-base mt-0.5 shrink-0"></i>
                 <div>
-                    <p class="font-bold">Where do customer orders go?</p>
-                    <p class="text-gray-600 mt-0.5">Every order placed on this website is saved right here in <strong>Orders</strong> (with Customer Name, Mobile, Address, Items & Payment Status) and can also be forwarded directly to your <strong>Shop WhatsApp Number</strong>.</p>
+                    <p class="font-bold">Owner Orders List</p>
+                    <p class="text-gray-600 mt-0.5">Every order placed on this website is saved directly here in your private <strong>Owner Orders Panel</strong> with Customer Name, Mobile Number, Address, Items & COD Total.</p>
                 </div>
             </div>
 
@@ -1868,53 +1869,6 @@
             }
         }
 
-        function getFormattedOwnerWhatsAppNumber() {
-            let digits = (shopInfo.whatsapp || '').replace(/\D/g, '');
-            if (!digits && shopInfo.phone) {
-                digits = shopInfo.phone.replace(/\D/g, '');
-            }
-            if (!digits) {
-                digits = '916394719838';
-            }
-            if (digits.length === 10) {
-                digits = '91' + digits;
-            }
-            return digits;
-        }
-
-        function buildOrderWhatsAppMessage(order) {
-            const itemsText = order.items.map(i => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join('\n');
-            return `*New Order — ${shopInfo.name || 'Sandwich Bites'}*\n` +
-                `Order ID: *#${order.id}*\n` +
-                `Customer: *${order.customerName}*\n` +
-                `Mobile: *${order.customerPhone}*\n` +
-                `Type: *${order.orderType === 'delivery' ? 'Home Delivery' : 'Store Pickup'}*\n` +
-                (order.orderType === 'delivery' ? `Address: *${order.address}*\n` : '') +
-                `\n*Items Ordered:*\n${itemsText}\n\n` +
-                `Subtotal: ₹${order.subtotal}\n` +
-                `GST (5%): ₹${order.tax}\n` +
-                `*Total Payable (COD): ₹${order.total}*`;
-        }
-
-        function openWhatsAppWithOrder(order) {
-            const ownerWa = getFormattedOwnerWhatsAppNumber();
-            const text = encodeURIComponent(buildOrderWhatsAppMessage(order));
-            window.open(`https://wa.me/${ownerWa}?text=${text}`, '_blank', 'noopener,noreferrer');
-        }
-
-        function sendLatestOrderToWhatsApp() {
-            if (latestCompletedOrder) {
-                openWhatsAppWithOrder(latestCompletedOrder);
-            }
-        }
-
-        function openOwnerDirectWhatsApp(e) {
-            if (e) e.preventDefault();
-            const ownerWa = getFormattedOwnerWhatsAppNumber();
-            const msg = encodeURIComponent(`Hello ${shopInfo.name || 'Sandwich Bites'}, I want to place an order!`);
-            window.open(`https://wa.me/${ownerWa}?text=${msg}`, '_blank', 'noopener,noreferrer');
-        }
-
         function processPaymentAndOrder(e) {
             e.preventDefault();
             // Anti-spam order cooldown (15 seconds between orders)
@@ -1989,11 +1943,7 @@
 
             document.getElementById('checkout-form').classList.add('hidden');
             document.getElementById('order-receipt-view').classList.remove('hidden');
-            showToast(`Order #${orderId} Placed! Opening Owner WhatsApp...`);
-
-            setTimeout(() => {
-                openWhatsAppWithOrder(newOrder);
-            }, 400);
+            showToast(`Order #${orderId} Placed Successfully!`);
         }
 
         function renderOrdersDashboard() {
@@ -2033,8 +1983,8 @@
                             ${order.items.map(i => `<div class="flex justify-between"><span>${escapeHTML(i.name)} × ${i.qty}</span><span class="font-semibold">₹${i.price * i.qty}</span></div>`).join('')}
                         </div>
                         <div class="flex justify-end">
-                            <button onclick="openWhatsAppByOrderIndex(${idx})" class="px-3.5 py-1.5 rounded-full bg-herb hover:bg-green-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-brands fa-whatsapp"></i> Send to WhatsApp
+                            <button onclick="deleteSingleOrder(${idx})" class="px-3.5 py-1.5 rounded-full bg-herbLight hover:bg-herb text-herb hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-check"></i> Mark Completed
                             </button>
                         </div>
                     </div>
@@ -2048,9 +1998,13 @@
             if (modalContainer) modalContainer.innerHTML = renderCards();
         }
 
-        function openWhatsAppByOrderIndex(idx) {
+        function deleteSingleOrder(idx) {
             if (receivedOrders[idx]) {
-                openWhatsAppWithOrder(receivedOrders[idx]);
+                const removedId = receivedOrders[idx].id;
+                receivedOrders.splice(idx, 1);
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+                renderOrdersDashboard();
+                showToast(`Order #${removedId} marked completed`);
             }
         }
 
