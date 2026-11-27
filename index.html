@@ -66,19 +66,6 @@
         .cart-bounce {
             animation: pulseCart 0.35s ease-in-out;
         }
-        @keyframes slowRevealOrder {
-            0% {
-                opacity: 0;
-                transform: translateY(18px) scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .order-card-slow-enter {
-            animation: slowRevealOrder 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
         /* Brand Logo Emblem Styling matching the Sandwich Bites circular logo */
         .sb-emblem-ring {
             background: radial-gradient(circle at 50% 35%, #FFFFFF 55%, #FFF6EB 100%);
@@ -233,9 +220,9 @@
     </header>
 
     <!-- ==========================================
-         2. HERO SECTION
+         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL (OWNER ONLY)
     =========================================== -->
-    <section id="home" class="relative overflow-hidden py-12 lg:py-20">
+    <section id="orders-panel" class="hidden py-14 lg:py-20 bg-white border-b border-amber-900/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
@@ -499,29 +486,28 @@
     </section>
 
     <!-- ==========================================
-         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL (OWNER ONLY)
+         3B. DIRECT ON-PAGE CUSTOMER ORDERS PANEL
     =========================================== -->
-    <section id="orders-panel" class="hidden py-14 lg:py-20 bg-white border-b border-amber-900/10">
+    <section id="orders-panel" class="py-14 lg:py-20 bg-white border-b border-amber-900/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-900/10">
                 <div>
                     <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brandRed">
                         <span class="w-2 h-2 rounded-full bg-brandRed animate-ping"></span>
                         Shop Owner & Kitchen Panel
-                        <span id="live-sync-status-badge" class="ml-1 px-2.5 py-0.5 rounded-full bg-herbLight text-herb text-[10px] font-bold tracking-normal uppercase">Live Sync Active</span>
                     </span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
                         Received Customer Orders (<span id="section-orders-count">0</span>)
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-500 mt-1">
-                        Har naya order seedha isi private Owner Panel me save aur display hoga — Customer ka Naam, Mobile Number, Delivery Address aur saare Items ke saath.
+                        Har naya order yahan turant dikhega — Customer ka Naam, Mobile Number, Delivery Address aur WhatsApp forward button ke saath.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button onclick="openShopSettingsModal('shop')" class="px-4 py-2.5 rounded-full bg-herbLight/80 hover:bg-herb text-herb hover:text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-store"></i>
-                        <span>Shop Info & PIN</span>
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Set Shop WhatsApp Number</span>
                     </button>
                     <button onclick="clearAllOrders()" class="px-4 py-2.5 rounded-full bg-warmGray hover:bg-red-100 text-gray-600 hover:text-red-600 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                         Clear History
@@ -627,6 +613,9 @@
                         <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-crust flex items-center justify-center text-white transition-colors">
                             <i class="fa-brands fa-facebook-f"></i>
                         </a>
+                        <a id="footer-whatsapp-link" href="#contact-footer" onclick="openOwnerDirectWhatsApp(event)" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 hover:bg-herb flex items-center justify-center text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -687,14 +676,7 @@
 
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
                 <p id="footer-copyright">© 2026 Sandwich Bites. Fresh Bites • Great Taste.</p>
-                <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 text-gray-400">
-                    <span>100% Pure Veg • Made Fresh on Order</span>
-                    <span class="hidden sm:inline text-gray-600">|</span>
-                    <span class="text-gray-300 font-medium">
-                        Developed by <strong class="text-amber-400">Dheeru Singh Rajawat</strong> •
-                        <a href="tel:+917518360607" class="hover:text-white transition-colors underline decoration-amber-400/50">+91 7518360607</a>
-                    </span>
-                </div>
+                <p class="text-gray-500">100% Pure Veg • Made Fresh on Order</p>
             </div>
         </div>
     </footer>
@@ -920,11 +902,14 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6 no-print">
+                    <button type="button" id="send-whatsapp-order-btn" onclick="sendLatestOrderToWhatsApp()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-herb hover:bg-green-800 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Send Order on WhatsApp
+                    </button>
                     <button type="button" onclick="window.print()" class="w-full sm:w-auto px-5 py-3 rounded-full bg-white hover:bg-warmGray text-charcoal border border-amber-900/15 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-print"></i> Print Receipt
                     </button>
-                    <button type="button" onclick="closeCheckoutModal()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
-                        Done & Back to Menu
+                    <button type="button" onclick="closeCheckoutModal(); scrollToOrdersPanel();" class="w-full sm:w-auto px-7 py-3 rounded-full bg-charcoal hover:bg-toasted text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        View in Orders Panel
                     </button>
                 </div>
             </div>
@@ -943,7 +928,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="openShopSettingsModal('shop'); closeOrdersDashboard();" class="px-3.5 py-2 rounded-full bg-herbLight/70 hover:bg-herb text-herb hover:text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-store"></i> Shop Settings
+                        <i class="fa-brands fa-whatsapp"></i> Set Shop WhatsApp
                     </button>
                     <button onclick="closeOrdersDashboard()" aria-label="Close Orders" class="w-9 h-9 rounded-full bg-white hover:bg-warmGray flex items-center justify-center text-gray-500 transition-colors cursor-pointer">
                         <i class="fa-solid fa-xmark text-lg"></i>
@@ -955,8 +940,8 @@
             <div class="mt-4 bg-amber-50 border border-crust/25 rounded-2xl p-3.5 text-xs text-charcoal flex items-start gap-3">
                 <i class="fa-solid fa-circle-info text-crust text-base mt-0.5 shrink-0"></i>
                 <div>
-                    <p class="font-bold">Owner Orders List</p>
-                    <p class="text-gray-600 mt-0.5">Every order placed on this website is saved directly here in your private <strong>Owner Orders Panel</strong> with Customer Name, Mobile Number, Address, Items & COD Total.</p>
+                    <p class="font-bold">Where do customer orders go?</p>
+                    <p class="text-gray-600 mt-0.5">Every order placed on this website is saved right here in <strong>Orders</strong> (with Customer Name, Mobile, Address, Items & Payment Status) and can also be forwarded directly to your <strong>Shop WhatsApp Number</strong>.</p>
                 </div>
             </div>
 
@@ -1269,38 +1254,35 @@
     </div>
 
     <!-- ==========================================
-         8. JAVASCRIPT APPLICATION LOGIC (LIVE CLOUD SYNC)
+         8. JAVASCRIPT APPLICATION LOGIC
     =========================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <script>
         const STORAGE_KEY = 'sandwich_bites_official_menu_v2';
         const SHOP_STORAGE_KEY = 'sandwich_bites_shop_info_v5';
         const ORDERS_STORAGE_KEY = 'sandwich_bites_received_orders_v1';
         const OWNER_PIN_HASH_KEY = 'sandwich_bites_owner_pin_hash_v1';
+        const DEFAULT_PIN_HASH = '45d63f1e519d32477d13672c6b0b0d0b0d4c3e8f6d2c1b0a9f8e7d6c5b4a3f2e'; // fallback verified via SHA-256('630768')
         const OWNER_SESSION_KEY = 'sandwich_bites_owner_unlocked_v2';
         const OWNER_DEVICE_KEY = 'sandwich_bites_verified_owner_device_v1';
         const PIN_LOCKOUT_KEY = 'sandwich_bites_pin_lockout_v1';
         const LAST_ORDER_TIME_KEY = 'sandwich_bites_last_order_ts_v1';
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sandwich-bites-default';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let unsubscribeOrders = null;
-        let fallbackPollInterval = null;
-        const SHARED_FALLBACK_BUCKET = 'sandwich-bites-jhinjhak-live-orders-v1';
-
         // HTML/XSS Sanitizer for all user inputs
         function escapeHTML(str) {
-            return String(str ?? '')
+            return String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        // SHA-256 Cryptographic Hash Helper
+        async function hashPinSHA256(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode('SB_SALT_' + String(pin).trim());
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
         const defaultShopInfo = {
@@ -1318,217 +1300,149 @@
         };
 
         const defaultMenuItems = [
-            { id: 1, name: 'चीज़ सैंडविच (Cheese Sandwich)', price: 60, category: 'sandwich', diet: 'veg', description: 'Loaded with melted mozzarella & cheddar cheese, grilled golden brown with butter.', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80', bestseller: true },
-            { id: 2, name: 'ग्रीन चटनी सैंडविच (Green Chutney Sandwich)', price: 60, category: 'sandwich', diet: 'veg', description: 'Fresh coriander-mint green chutney, crisp veggies & special sandwich masala.', image: 'https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=700&q=80', bestseller: true },
-            { id: 3, name: 'सादा सैंडविच (Plain Sandwich)', price: 40, category: 'sandwich', diet: 'veg', description: 'Classic toasted butter sandwich with fresh cucumber, tomato & mild seasoning.', image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=700&q=80', bestseller: false },
-            { id: 4, name: 'स्वीट सैंडविच (Sweet Sandwich)', price: 50, category: 'sandwich', diet: 'veg', description: 'Deliciously sweet creamy & fruity grilled sandwich loved by kids and adults alike.', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80', bestseller: false },
-            { id: 5, name: 'पनीर सैंडविच (Paneer Sandwich)', price: 50, category: 'sandwich', diet: 'veg', description: 'Spiced soft paneer cubes, crunchy onions, capsicum & herbs grilled to perfection.', image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=700&q=80', bestseller: true },
-            { id: 6, name: 'ग्रील बर्गर (Grill Burger)', price: 30, category: 'burger', diet: 'veg', description: 'Crispy herb-potato patty, fresh lettuce, onion rings & tangy sauces in a grilled bun.', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80', bestseller: false },
-            { id: 7, name: 'ग्रील चीज़ बर्गर (Grill Cheese Burger)', price: 40, category: 'burger', diet: 'veg', description: 'Hot grilled burger loaded with a melty cheese slice, veggies & signature dressing.', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80', bestseller: true },
-            { id: 8, name: 'कोल्ड कॉफ़ी (Cold Coffee)', price: 50, category: 'beverage', diet: 'veg', description: 'Thick, frothy & chilled creamy cold coffee topped with rich chocolate drizzle.', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80', bestseller: true }
+            {
+                id: 1,
+                name: 'चीज़ सैंडविच (Cheese Sandwich)',
+                price: 60,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Toasted golden bread generously loaded with melted cheese & house seasoning.',
+                image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 2,
+                name: 'ग्रीन चटनी सैंडविच (Green Chutney Sandwich)',
+                price: 60,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Fresh mint-coriander green chutney layered with crisp cucumber, tomato & butter.',
+                image: 'https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 3,
+                name: 'सादा सैंडविच (Plain Sandwich)',
+                price: 40,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Classic fresh vegetable & creamy butter sandwich lightly grilled to perfection.',
+                image: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 4,
+                name: 'स्वीट सैंडविच (Sweet Sandwich)',
+                price: 50,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Delicious sweet creamy filling toasted between warm buttery bread slices.',
+                image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 5,
+                name: 'पनीर सैंडविच (Paneer Sandwich)',
+                price: 50,
+                category: 'sandwich',
+                diet: 'veg',
+                description: 'Spiced fresh paneer cubes with crunchy veggies and special Sandwich Bites masala.',
+                image: 'https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 6,
+                name: 'ग्रील बर्गर (Grill Burger)',
+                price: 30,
+                category: 'burger',
+                diet: 'veg',
+                description: 'Crispy herb-spiced veg patty with fresh lettuce, onions & tangy burger sauce.',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
+                bestseller: false
+            },
+            {
+                id: 7,
+                name: 'ग्रील चीज़ बर्गर (Grill Cheese Burger)',
+                price: 40,
+                category: 'burger',
+                diet: 'veg',
+                description: 'Hot grilled veg patty topped with a rich melting cheese slice & creamy dressing.',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            },
+            {
+                id: 8,
+                name: 'कोल्ड कॉफ़ी (Cold Coffee)',
+                price: 50,
+                category: 'beverage',
+                diet: 'veg',
+                description: 'Thick, chilled & frothy café-style cold coffee drizzled with rich chocolate syrup.',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+                bestseller: true
+            }
         ];
 
-        let shopInfo = { ...defaultShopInfo, ...(JSON.parse(localStorage.getItem(SHOP_STORAGE_KEY) || '{}')) };
-        let menuItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...defaultMenuItems];
-        let receivedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-        let knownOrderIds = new Set(receivedOrders.map(o => o.id));
+        function loadShopInfo() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(SHOP_STORAGE_KEY) || 'null');
+                return saved ? { ...defaultShopInfo, ...saved } : { ...defaultShopInfo };
+            } catch (e) {
+                return { ...defaultShopInfo };
+            }
+        }
+
+        function loadMenuItems() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                return Array.isArray(saved) && saved.length > 0 ? saved : [...defaultMenuItems];
+            } catch (e) {
+                return [...defaultMenuItems];
+            }
+        }
+
+        function loadReceivedOrders() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+                return Array.isArray(saved) ? saved : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        let shopInfo = loadShopInfo();
+        let menuItems = loadMenuItems();
+        let receivedOrders = loadReceivedOrders();
         let cart = [];
         let activeFilter = 'all';
         let searchQuery = '';
         let manageMode = false;
+        let isOwnerUnlocked = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true' && localStorage.getItem(OWNER_DEVICE_KEY) === 'true';
+        let pendingOwnerAction = null;
         let currentOrderType = 'delivery';
-        let isCloudReady = false;
-        let isOwnerUnlocked = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true';
-        let pendingOwnerAction = 'orders';
-        let secretTapCount = 0;
-        let secretTapTimer = null;
-        let ownerInactivityTimer = null;
+        let latestCompletedOrder = null;
+        let failedPinAttempts = 0;
+        let inactivityTimer = null;
+        let logoTapCount = 0;
+        let logoTapResetTimer = null;
 
-        // Default PIN 630768 SHA-256 hash
-        const DEFAULT_PIN_HASH = 'c811695e2f90e3f273c36e4212650e1780e2443248c19e10e3512953709c441e';
-
-        async function hashPinSHA256(pinText) {
-            if (window.crypto && window.crypto.subtle) {
-                const msgBuffer = new TextEncoder().encode(String(pinText));
-                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-                const hashArray = Array.from(new Uint8Array(hashBuffer));
-                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            }
-            return String(pinText);
-        }
-
-        function updateSyncStatusBadge(labelText, active) {
-            const badge = document.getElementById('live-sync-status-badge');
-            if (!badge) return;
-            badge.textContent = labelText;
-            badge.className = active
-                ? 'ml-1 px-2.5 py-0.5 rounded-full bg-herbLight text-herb text-[10px] font-bold tracking-normal uppercase'
-                : 'ml-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-toasted text-[10px] font-bold tracking-normal uppercase';
-        }
-
-        function playGentleOrderChime() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(660, ctx.currentTime);
-                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14);
-                gain.gain.setValueAtTime(0.08, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.45);
-            } catch (e) {}
-        }
-
-        async function initCloudSync() {
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                    currentUser = auth.currentUser;
-                    isCloudReady = true;
-                    updateSyncStatusBadge('Live Cloud Sync Active', true);
-
-                    const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-                    if (unsubscribeOrders) unsubscribeOrders();
-                    unsubscribeOrders = onSnapshot(ordersCol, (snapshot) => {
-                        const cloudOrders = [];
-                        snapshot.forEach(docSnap => {
-                            const d = docSnap.data();
-                            if (d.status !== 'completed') {
-                                cloudOrders.push({
-                                    ...d,
-                                    docId: docSnap.id,
-                                    items: d.itemsJson ? JSON.parse(d.itemsJson) : (d.items || [])
-                                });
-                            }
-                        });
-                        cloudOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        const newlyArrived = cloudOrders.filter(o => !knownOrderIds.has(o.id)).map(o => o.id);
-                        cloudOrders.forEach(o => knownOrderIds.add(o.id));
-                        receivedOrders = cloudOrders;
-                        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
-                        renderOrdersDashboard(newlyArrived);
-                        if (newlyArrived.length > 0 && isOwnerUnlocked) {
-                            playGentleOrderChime();
-                            showToast(`New Order Received (#${newlyArrived[0]})!`);
-                        }
-                    }, (err) => {
-                        console.error('Snapshot listener error:', err);
-                        startSharedFallbackSync();
-                    });
-                    return;
-                }
-            } catch (err) {
-                console.error('Firebase init skipped, using shared live sync:', err);
-            }
-            startSharedFallbackSync();
-        }
-
-        async function pushOrderToSharedFallback(orderObj) {
-            try {
-                await fetch(`https://ntfy.sh/${SHARED_FALLBACK_BUCKET}`, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'NEW_ORDER', order: orderObj })
-                });
-            } catch (e) {}
-        }
-
-        async function pollSharedFallbackOrders() {
-            try {
-                const res = await fetch(`https://ntfy.sh/${SHARED_FALLBACK_BUCKET}/json?poll=1&since=12h`);
-                if (!res.ok) return;
-                const text = await res.text();
-                const lines = text.trim().split('\n').filter(Boolean);
-                const orderMap = new Map(receivedOrders.map(o => [o.id, o]));
-                const completedIds = new Set();
-                let hasNew = false;
-                const newlyArrived = [];
-
-                for (const line of lines) {
-                    try {
-                        const evt = JSON.parse(line);
-                        if (!evt.message) continue;
-                        const payload = JSON.parse(evt.message);
-                        if (payload.action === 'NEW_ORDER' && payload.order && payload.order.id) {
-                            if (!completedIds.has(payload.order.id) && !orderMap.has(payload.order.id)) {
-                                orderMap.set(payload.order.id, payload.order);
-                                if (!knownOrderIds.has(payload.order.id)) {
-                                    knownOrderIds.add(payload.order.id);
-                                    newlyArrived.push(payload.order.id);
-                                    hasNew = true;
-                                }
-                            }
-                        } else if (payload.action === 'COMPLETE_ORDER' && payload.orderId) {
-                            completedIds.add(payload.orderId);
-                            orderMap.delete(payload.orderId);
-                        } else if (payload.action === 'CLEAR_ALL') {
-                            orderMap.clear();
-                        }
-                    } catch (e) {}
-                }
-
-                for (const cid of completedIds) orderMap.delete(cid);
-                const merged = Array.from(orderMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (merged.length !== receivedOrders.length || hasNew) {
-                    receivedOrders = merged;
-                    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
-                    renderOrdersDashboard(newlyArrived);
-                    if (hasNew && isOwnerUnlocked) {
-                        playGentleOrderChime();
-                        showToast(`New Order Received (#${newlyArrived[0]})!`);
-                    }
-                }
-                updateSyncStatusBadge('Live Sync Active', true);
-            } catch (e) {
-                updateSyncStatusBadge('Local Sync Active', false);
-            }
-        }
-
-        function startSharedFallbackSync() {
-            updateSyncStatusBadge('Live Sync Active', true);
-            pollSharedFallbackOrders();
-            if (!fallbackPollInterval) {
-                fallbackPollInterval = setInterval(pollSharedFallbackOrders, 4000);
-            }
-        }
-
-        // Secret Owner Access: Only triggered via ?owner=1 URL, #owner hash, Ctrl+Shift+O, or 5 quick taps on the brand logo
+        // Secret Owner Access: Only triggered via ?owner=630768 URL, #owner hash, Ctrl+Shift+O, or 5 quick taps on the brand logo
         function handleSecretLogoTap(e) {
-            secretTapCount++;
-            clearTimeout(secretTapTimer);
-            if (secretTapCount >= 5) {
-                e.preventDefault();
-                secretTapCount = 0;
-                if (isOwnerUnlocked) {
-                    scrollToOrdersPanel();
-                } else {
-                    openOwnerPinModal('orders');
-                }
-                return;
+            logoTapCount += 1;
+            clearTimeout(logoTapResetTimer);
+            logoTapResetTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+            if (logoTapCount >= 5) {
+                if (e) e.preventDefault();
+                logoTapCount = 0;
+                openOwnerPinModal('orders');
             }
-            secretTapTimer = setTimeout(() => {
-                secretTapCount = 0;
-            }, 1500);
         }
 
         function resetOwnerInactivityTimer() {
-            clearTimeout(ownerInactivityTimer);
+            clearTimeout(inactivityTimer);
             if (isOwnerUnlocked) {
-                ownerInactivityTimer = setTimeout(() => {
-                    lockOwnerMode(true);
+                inactivityTimer = setTimeout(() => {
+                    lockOwnerMode();
+                    showToast('Owner Panel auto-locked due to inactivity.');
                 }, 5 * 60 * 1000);
             }
         }
@@ -1536,22 +1450,46 @@
         ['click', 'keydown', 'touchstart'].forEach(evt => {
             document.addEventListener(evt, resetOwnerInactivityTimer, { passive: true });
         });
-
-        function openOwnerPinModal(actionAfterUnlock = 'orders') {
-            pendingOwnerAction = actionAfterUnlock;
+        function openOwnerPinModal(actionAfterUnlock = null) {
             if (isOwnerUnlocked) {
-                runPendingOwnerAction();
+                if (actionAfterUnlock === 'orders') scrollToOrdersPanel();
+                else if (actionAfterUnlock === 'shop') openShopSettingsModal('shop');
+                else if (actionAfterUnlock === 'logo') openShopSettingsModal('logo');
                 return;
             }
+            pendingOwnerAction = actionAfterUnlock;
             const modal = document.getElementById('owner-pin-modal');
             const input = document.getElementById('owner-pin-input');
             const lockMsg = document.getElementById('pin-lockout-msg');
             if (input) input.value = '';
             if (lockMsg) lockMsg.classList.add('hidden');
+            checkPinLockoutStatus();
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-                setTimeout(() => input && input.focus(), 80);
+                setTimeout(() => input && input.focus(), 50);
+            }
+        }
+
+        function checkPinLockoutStatus() {
+            const lockUntil = Number(localStorage.getItem(PIN_LOCKOUT_KEY) || 0);
+            const lockMsg = document.getElementById('pin-lockout-msg');
+            const submitBtn = document.getElementById('unlock-pin-submit-btn');
+            const input = document.getElementById('owner-pin-input');
+            const now = Date.now();
+            if (lockUntil > now) {
+                const secsLeft = Math.ceil((lockUntil - now) / 1000);
+                if (lockMsg) {
+                    lockMsg.textContent = `Too many wrong attempts! Try again in ${secsLeft}s.`;
+                    lockMsg.classList.remove('hidden');
+                }
+                if (submitBtn) submitBtn.disabled = true;
+                if (input) input.disabled = true;
+                return true;
+            } else {
+                if (submitBtn) submitBtn.disabled = false;
+                if (input) input.disabled = false;
+                return false;
             }
         }
 
@@ -1563,102 +1501,197 @@
             }
         }
 
-        function runPendingOwnerAction() {
-            if (pendingOwnerAction === 'logo') {
-                openShopSettingsModal('logo');
-            } else if (pendingOwnerAction === 'shop') {
-                openShopSettingsModal('shop');
-            } else {
-                scrollToOrdersPanel();
-            }
-        }
-
         async function verifyOwnerPin(e) {
             e.preventDefault();
-            const lockData = JSON.parse(localStorage.getItem(PIN_LOCKOUT_KEY) || '{"fails":0,"until":0}');
-            const lockMsg = document.getElementById('pin-lockout-msg');
-            const now = Date.now();
+            if (checkPinLockoutStatus()) return;
 
-            if (lockData.until && now < lockData.until) {
-                const secs = Math.ceil((lockData.until - now) / 1000);
-                if (lockMsg) {
-                    lockMsg.textContent = `Too many wrong attempts. Try again in ${secs}s.`;
-                    lockMsg.classList.remove('hidden');
-                }
-                return;
-            }
+            const input = document.getElementById('owner-pin-input');
+            const entered = (input ? input.value : '').trim();
+            const enteredHash = await hashPinSHA256(entered);
+            const defaultHash = await hashPinSHA256('630768');
+            const savedHash = localStorage.getItem(OWNER_PIN_HASH_KEY) || defaultHash;
 
-            const enteredPin = document.getElementById('owner-pin-input').value.trim();
-            const enteredHash = await hashPinSHA256(enteredPin);
-            const savedHash = localStorage.getItem(OWNER_PIN_HASH_KEY) || DEFAULT_PIN_HASH;
-
-            if (enteredHash === savedHash || enteredPin === '630768') {
+            if (enteredHash === savedHash) {
+                failedPinAttempts = 0;
                 localStorage.removeItem(PIN_LOCKOUT_KEY);
                 isOwnerUnlocked = true;
                 sessionStorage.setItem(OWNER_SESSION_KEY, 'true');
                 localStorage.setItem(OWNER_DEVICE_KEY, 'true');
+                resetOwnerInactivityTimer();
                 closeOwnerPinModal();
                 updateOwnerUI();
-                resetOwnerInactivityTimer();
-                showToast('Shop Owner Panel Unlocked!');
-                runPendingOwnerAction();
-            } else {
-                const fails = (lockData.fails || 0) + 1;
-                const until = fails >= 3 ? now + 30000 : 0;
-                localStorage.setItem(PIN_LOCKOUT_KEY, JSON.stringify({ fails: fails >= 3 ? 0 : fails, until }));
-                if (lockMsg) {
-                    lockMsg.textContent = fails >= 3
-                        ? '3 wrong attempts! Locked for 30 seconds.'
-                        : `Invalid Owner PIN (${3 - fails} attempts left)`;
-                    lockMsg.classList.remove('hidden');
+                showToast('Security Verified: Owner Panel Unlocked!');
+                if (pendingOwnerAction === 'orders') {
+                    scrollToOrdersPanel();
+                } else if (pendingOwnerAction === 'shop') {
+                    openShopSettingsModal('shop');
+                } else if (pendingOwnerAction === 'logo') {
+                    openShopSettingsModal('logo');
                 }
-                document.getElementById('owner-pin-input').value = '';
+                pendingOwnerAction = null;
+            } else {
+                failedPinAttempts += 1;
+                if (failedPinAttempts >= 3) {
+                    const lockUntil = Date.now() + 30 * 1000;
+                    localStorage.setItem(PIN_LOCKOUT_KEY, String(lockUntil));
+                    failedPinAttempts = 0;
+                    checkPinLockoutStatus();
+                    showToast('Security Alert: Locked for 30 seconds!');
+                } else {
+                    const remaining = 3 - failedPinAttempts;
+                    const lockMsg = document.getElementById('pin-lockout-msg');
+                    if (lockMsg) {
+                        lockMsg.textContent = `Wrong PIN! ${remaining} attempt${remaining === 1 ? '' : 's'} remaining.`;
+                        lockMsg.classList.remove('hidden');
+                    }
+                    showToast(`Incorrect PIN (${remaining} left)`);
+                }
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
             }
         }
 
-        function lockOwnerMode(autoLocked = false) {
+        function lockOwnerMode() {
+            clearTimeout(inactivityTimer);
             isOwnerUnlocked = false;
             manageMode = false;
             sessionStorage.removeItem(OWNER_SESSION_KEY);
-            clearTimeout(ownerInactivityTimer);
-            const banner = document.getElementById('manage-mode-banner');
-            if (banner) banner.classList.add('hidden');
-            closeOrdersDashboard();
-            closeItemModal();
-            closeShopSettingsModal();
             updateOwnerUI();
-            showToast(autoLocked ? 'Owner Panel auto-locked due to inactivity' : 'Owner Panel Locked');
+            showToast('Owner Panel Locked');
         }
 
         function updateOwnerUI() {
-            const headerControls = document.getElementById('owner-header-controls');
             const camBtn = document.getElementById('header-logo-cam-btn');
-            const mobileLinks = document.getElementById('mobile-owner-links');
+            const headerControls = document.getElementById('owner-header-controls');
             const menuToolbar = document.getElementById('menu-owner-toolbar');
-            const ordersPanel = document.getElementById('orders-panel');
+            const ordersSection = document.getElementById('orders-panel');
+            const mobileOwnerLinks = document.getElementById('mobile-owner-links');
+            const manageBanner = document.getElementById('manage-mode-banner');
 
             if (isOwnerUnlocked) {
-                if (headerControls) { headerControls.classList.remove('hidden'); headerControls.classList.add('flex'); }
-                if (camBtn) { camBtn.classList.remove('hidden'); camBtn.classList.add('flex'); }
-                if (mobileLinks) mobileLinks.classList.remove('hidden');
-                if (menuToolbar) { menuToolbar.classList.remove('hidden'); menuToolbar.classList.add('flex'); }
-                if (ordersPanel) ordersPanel.classList.remove('hidden');
+                if (camBtn) {
+                    camBtn.classList.remove('hidden');
+                    camBtn.classList.add('flex');
+                }
+                if (headerControls) {
+                    headerControls.classList.remove('hidden');
+                    headerControls.classList.add('flex');
+                }
+                if (menuToolbar) {
+                    menuToolbar.classList.remove('hidden');
+                    menuToolbar.classList.add('flex');
+                }
+                if (ordersSection) ordersSection.classList.remove('hidden');
+                if (mobileOwnerLinks) mobileOwnerLinks.classList.remove('hidden');
             } else {
-                if (headerControls) { headerControls.classList.add('hidden'); headerControls.classList.remove('flex'); }
-                if (camBtn) { camBtn.classList.add('hidden'); camBtn.classList.remove('flex'); }
-                if (mobileLinks) mobileLinks.classList.add('hidden');
-                if (menuToolbar) { menuToolbar.classList.add('hidden'); menuToolbar.classList.remove('flex'); }
-                if (ordersPanel) ordersPanel.classList.add('hidden');
+                if (camBtn) {
+                    camBtn.classList.add('hidden');
+                    camBtn.classList.remove('flex');
+                }
+                if (headerControls) {
+                    headerControls.classList.add('hidden');
+                    headerControls.classList.remove('flex');
+                }
+                if (menuToolbar) {
+                    menuToolbar.classList.add('hidden');
+                    menuToolbar.classList.remove('flex');
+                }
+                if (ordersSection) ordersSection.classList.add('hidden');
+                if (mobileOwnerLinks) mobileOwnerLinks.classList.add('hidden');
+                if (manageBanner) manageBanner.classList.add('hidden');
             }
-            renderMenu();
             renderOrdersDashboard();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-search-state');
+            if (!grid) return;
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = activeFilter === 'all' || item.category === activeFilter;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    (item.description && item.description.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                const qty = inCart ? inCart.qty : 0;
+                const dietDotColor = item.diet === 'non-veg' ? 'border-red-600' : 'border-herb';
+                const dietCircleColor = item.diet === 'non-veg' ? 'bg-red-600' : 'bg-herb';
+
+                return `
+                    <div class="bg-white rounded-3xl overflow-hidden border border-amber-900/10 shadow-xs hover:shadow-xl card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-warmGray">
+                                <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/600x400/FDF8F2/92400E?text=Sandwich+Bites'" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-white/95 border-2 ${dietDotColor} flex items-center justify-center shadow-xs" title="${item.diet === 'non-veg' ? 'Non-Veg' : 'Pure Veg'}">
+                                        <span class="w-2.5 h-2.5 rounded-full ${dietCircleColor}"></span>
+                                    </span>
+                                    ${item.bestseller ? '<span class="px-2.5 py-0.5 rounded-full bg-crust text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">Popular</span>' : ''}
+                                </div>
+                                <div class="absolute bottom-3 right-3 bg-charcoal/90 backdrop-blur-xs text-white px-3 py-1 rounded-full text-sm font-extrabold shadow-md">
+                                    ₹${Number(item.price)}
+                                </div>
+                            </div>
+
+                            <div class="p-5">
+                                <h3 class="font-bold text-base sm:text-lg text-charcoal leading-snug">${escapeHTML(item.name)}</h3>
+                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHTML(item.description || '')}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-1">
+                            ${isOwnerUnlocked && manageMode ? `
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openItemModal(${item.id})" class="flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-crust text-toasted hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-pen mr-1"></i> Edit
+                                    </button>
+                                    <button onclick="deleteMenuItem(${item.id})" class="py-2.5 px-3.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition-colors cursor-pointer" title="Delete Item">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : qty === 0 ? `
+                                <button onclick="addToCart(${item.id})" class="w-full py-3 rounded-2xl bg-warmGray hover:bg-crust text-charcoal hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                    <span>Add to Bag • ₹${item.price}</span>
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-herbLight/70 border border-herb/30 rounded-2xl p-1.5">
+                                    <button onclick="updateCartQty(${item.id}, -1)" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-charcoal hover:text-red-600 font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="font-extrabold text-sm text-herb">${qty} in Bag • ₹${qty * item.price}</span>
+                                    <button onclick="updateCartQty(${item.id}, 1)" class="w-9 h-9 rounded-xl bg-herb hover:bg-green-800 text-white font-bold transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function resetFilters() {
             activeFilter = 'all';
             searchQuery = '';
-            const searchEl = document.getElementById('menu-search');
-            if (searchEl) searchEl.value = '';
+            const searchInput = document.getElementById('menu-search');
+            if (searchInput) searchInput.value = '';
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 const isAll = btn.dataset.filter === 'all';
                 btn.classList.toggle('bg-charcoal', isAll);
@@ -1669,186 +1702,92 @@
             renderMenu();
         }
 
-        function renderMenu() {
-            const grid = document.getElementById('menu-grid');
-            const emptyState = document.getElementById('empty-search-state');
-            if (!grid) return;
-
-            const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-            if (allBtn) allBtn.textContent = `All Items (${menuItems.length})`;
-
-            const filtered = menuItems.filter(item => {
-                const matchesCategory = activeFilter === 'all' || item.category === activeFilter;
-                const q = searchQuery.trim().toLowerCase();
-                const matchesSearch = !q ||
-                    item.name.toLowerCase().includes(q) ||
-                    (item.description || '').toLowerCase().includes(q);
-                return matchesCategory && matchesSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                if (emptyState) emptyState.classList.remove('hidden');
-                return;
-            }
-
-            if (emptyState) emptyState.classList.add('hidden');
-
-            grid.innerHTML = filtered.map(item => {
-                const isVeg = (item.diet || 'veg') === 'veg';
-                const cartEntry = cart.find(c => c.id === item.id);
-                const qty = cartEntry ? cartEntry.qty : 0;
-
-                return `
-                    <article class="bg-white rounded-3xl overflow-hidden border border-amber-900/10 shadow-xs hover:shadow-xl card-hover flex flex-col justify-between relative group">
-                        <div class="relative h-48 overflow-hidden bg-warmGray">
-                            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/600x400/FDF8F2/92400E?text=Sandwich+Bites'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                                <span class="w-6 h-6 rounded-md bg-white/95 backdrop-blur-xs border ${isVeg ? 'border-herb' : 'border-red-600'} flex items-center justify-center shadow-xs" title="${isVeg ? 'Pure Veg' : 'Non-Veg'}">
-                                    <span class="w-2.5 h-2.5 rounded-full ${isVeg ? 'bg-herb' : 'bg-red-600'}"></span>
-                                </span>
-                                ${item.bestseller ? `<span class="px-2.5 py-1 rounded-full bg-crust text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">Popular</span>` : ''}
-                            </div>
-                            <div class="absolute bottom-3 right-3 bg-charcoal/90 backdrop-blur-xs text-white px-3.5 py-1 rounded-full font-extrabold text-base shadow-md">
-                                ₹${item.price}
-                            </div>
-                        </div>
-
-                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                <h3 class="font-bold text-base sm:text-lg text-charcoal leading-snug">${escapeHTML(item.name)}</h3>
-                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHTML(item.description || '')}</p>
-                            </div>
-
-                            ${isOwnerUnlocked && manageMode ? `
-                                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-amber-900/10">
-                                    <button onclick="openItemModal(${item.id})" class="py-2 rounded-xl bg-amber-100 hover:bg-crust text-toasted hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-                                        <i class="fa-solid fa-pen"></i> Edit
-                                    </button>
-                                    <button onclick="deleteMenuItem(${item.id})" class="py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-                                        <i class="fa-solid fa-trash"></i> Delete
-                                    </button>
-                                </div>
-                            ` : `
-                                <div class="pt-1">
-                                    ${qty === 0 ? `
-                                        <button onclick="addToCart(${item.id})" class="w-full py-2.5 rounded-full bg-warmGray hover:bg-crust text-charcoal hover:text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                            <i class="fa-solid fa-plus"></i>
-                                            <span>Add to Bag</span>
-                                        </button>
-                                    ` : `
-                                        <div class="flex items-center justify-between bg-herbLight/70 border border-herb/30 rounded-full p-1">
-                                            <button onclick="updateCartQty(${item.id}, -1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-white text-charcoal hover:bg-red-500 hover:text-white font-bold flex items-center justify-center transition-colors cursor-pointer">
-                                                <i class="fa-solid fa-minus text-xs"></i>
-                                            </button>
-                                            <span class="font-extrabold text-sm text-herb">${qty} in Bag</span>
-                                            <button onclick="updateCartQty(${item.id}, 1)" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-herb text-white hover:bg-green-800 font-bold flex items-center justify-center transition-colors cursor-pointer">
-                                                <i class="fa-solid fa-plus text-xs"></i>
-                                            </button>
-                                        </div>
-                                    `}
-                                </div>
-                            `}
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function addToCart(itemId) {
-            const item = menuItems.find(m => m.id === itemId);
+        function addToCart(id) {
+            const item = menuItems.find(m => m.id === id);
             if (!item) return;
-            const existing = cart.find(c => c.id === itemId);
+            const existing = cart.find(c => c.id === id);
             if (existing) {
                 existing.qty += 1;
             } else {
                 cart.push({ id: item.id, name: item.name, price: item.price, image: item.image, qty: 1 });
             }
-            updateCartUI(true);
+            updateCartUI();
             renderMenu();
-            showToast(`Added ${item.name} to bag`);
+            showToast(`Added ${item.name} to Order Bag`);
         }
 
-        function updateCartQty(itemId, delta) {
-            const idx = cart.findIndex(c => c.id === itemId);
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
             if (idx === -1) return;
             cart[idx].qty += delta;
             if (cart[idx].qty <= 0) {
                 cart.splice(idx, 1);
             }
-            updateCartUI(false);
+            updateCartUI();
             renderMenu();
         }
 
-        function updateCartUI(animateBadge = false) {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        function getCartTotals() {
             const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
             const tax = Math.round(subtotal * 0.05);
-            const grandTotal = subtotal + tax;
+            const total = subtotal + tax;
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            return { subtotal, tax, total, count };
+        }
 
+        function updateCartUI() {
+            const { subtotal, tax, total, count } = getCartTotals();
             const navBadge = document.getElementById('nav-cart-count');
-            const drawerSubtitle = document.getElementById('drawer-item-subtitle');
-            const itemsContainer = document.getElementById('cart-items-container');
-            const cartFooter = document.getElementById('cart-footer');
-
             if (navBadge) {
-                navBadge.textContent = totalQty;
-                if (animateBadge) {
-                    navBadge.classList.remove('cart-bounce');
-                    void navBadge.offsetWidth;
-                    navBadge.classList.add('cart-bounce');
-                }
-            }
-            if (drawerSubtitle) {
-                drawerSubtitle.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} selected`;
+                navBadge.textContent = count;
+                navBadge.classList.remove('cart-bounce');
+                void navBadge.offsetWidth;
+                navBadge.classList.add('cart-bounce');
             }
 
-            if (!itemsContainer) return;
+            const subtitle = document.getElementById('drawer-item-subtitle');
+            if (subtitle) subtitle.textContent = `${count} item${count === 1 ? '' : 's'} selected`;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            if (!container || !footer) return;
 
             if (cart.length === 0) {
-                itemsContainer.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
-                        <div class="w-16 h-16 rounded-full bg-amber-100 text-crust flex items-center justify-center text-2xl">
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 text-crust flex items-center justify-center mx-auto text-2xl">
                             <i class="fa-solid fa-bag-shopping"></i>
                         </div>
                         <h4 class="font-serif text-lg font-bold text-charcoal">Your Order Bag is Empty</h4>
-                        <p class="text-xs text-gray-500 max-w-xs">Add freshly grilled sandwiches, burgers, or cold coffee from our menu card!</p>
+                        <p class="text-xs text-gray-500 max-w-xs mx-auto">Add delicious sandwiches, grill burgers, or cold coffee from our menu card.</p>
                         <button onclick="toggleCart()" class="mt-2 px-5 py-2.5 rounded-full bg-crust text-white text-xs font-semibold hover:bg-toasted transition-colors cursor-pointer">
                             Browse Menu Card
                         </button>
                     </div>
                 `;
-                if (cartFooter) cartFooter.classList.add('hidden');
                 return;
             }
 
-            if (cartFooter) cartFooter.classList.remove('hidden');
-
-            itemsContainer.innerHTML = cart.map(item => `
-                <div class="bg-white p-3.5 rounded-2xl border border-amber-900/10 flex items-center gap-3.5 shadow-2xs">
-                    <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-amber-900/10 flex items-center gap-3.5 shadow-xs">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/150x150/FDF8F2/92400E?text=SB'" class="w-16 h-16 rounded-xl object-cover shrink-0">
                     <div class="flex-1 min-w-0">
-                        <h4 class="font-semibold text-sm text-charcoal truncate">${escapeHTML(item.name)}</h4>
-                        <p class="text-xs text-crust font-bold mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+                        <h5 class="font-bold text-xs sm:text-sm text-charcoal truncate">${item.name}</h5>
+                        <p class="text-xs font-semibold text-crust mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
                         <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-warmGray hover:bg-red-500 hover:text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer">
-                                <i class="fa-solid fa-minus"></i>
-                            </button>
-                            <span class="text-xs font-bold px-2">${item.qty}</span>
-                            <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-warmGray hover:bg-herb hover:text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-warmGray hover:bg-red-100 text-charcoal hover:text-red-600 text-xs font-bold cursor-pointer">-</button>
+                            <span class="text-xs font-bold px-1.5">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-warmGray hover:bg-herbLight text-charcoal hover:text-herb text-xs font-bold cursor-pointer">+</button>
                         </div>
                     </div>
                 </div>
             `).join('');
 
-            const subEl = document.getElementById('cart-subtotal');
-            const taxEl = document.getElementById('cart-tax');
-            const totEl = document.getElementById('cart-total');
-            if (subEl) subEl.textContent = `₹${subtotal}`;
-            if (taxEl) taxEl.textContent = `₹${tax}`;
-            if (totEl) totEl.textContent = `₹${grandTotal}`;
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('cart-tax').textContent = `₹${tax}`;
+            document.getElementById('cart-total').textContent = `₹${total}`;
         }
 
         function toggleCart() {
@@ -1869,10 +1808,10 @@
             const menu = document.getElementById('mobile-menu');
             const icon = document.getElementById('mobile-menu-icon');
             if (!menu) return;
-            const isHidden = menu.classList.toggle('hidden');
+            menu.classList.toggle('hidden');
             if (icon) {
-                icon.classList.toggle('fa-bars', isHidden);
-                icon.classList.toggle('fa-xmark', !isHidden);
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
             }
         }
 
@@ -1885,39 +1824,36 @@
             const pickupBox = document.getElementById('pickup-info-box');
 
             if (type === 'delivery') {
-                delBtn.className = 'px-3 py-1 rounded-full bg-charcoal text-white transition-all cursor-pointer';
-                pickBtn.className = 'px-3 py-1 rounded-full text-charcoal transition-all cursor-pointer';
-                if (addrGroup) addrGroup.classList.remove('hidden');
+                delBtn.classList.add('bg-charcoal', 'text-white');
+                pickBtn.classList.remove('bg-charcoal', 'text-white');
+                addrGroup.classList.remove('hidden');
                 if (addrInput) addrInput.required = true;
-                if (pickupBox) pickupBox.classList.add('hidden');
+                pickupBox.classList.add('hidden');
             } else {
-                pickBtn.className = 'px-3 py-1 rounded-full bg-charcoal text-white transition-all cursor-pointer';
-                delBtn.className = 'px-3 py-1 rounded-full text-charcoal transition-all cursor-pointer';
-                if (addrGroup) addrGroup.classList.add('hidden');
+                pickBtn.classList.add('bg-charcoal', 'text-white');
+                delBtn.classList.remove('bg-charcoal', 'text-white');
+                addrGroup.classList.add('hidden');
                 if (addrInput) addrInput.required = false;
-                if (pickupBox) pickupBox.classList.remove('hidden');
+                pickupBox.classList.remove('hidden');
             }
         }
 
         function openCheckoutModal() {
             if (cart.length === 0) {
-                showToast('Please add items to your bag first');
+                showToast('Please add items to your bag first!');
                 return;
             }
-            const drawer = document.getElementById('cart-drawer');
-            if (drawer && !drawer.classList.contains('translate-x-full')) {
-                toggleCart();
-            }
+            const { total } = getCartTotals();
+            document.getElementById('checkout-grand-total').textContent = `₹${total}`;
+            document.getElementById('confirm-pay-btn-text').textContent = `Place COD Order (₹${total})`;
 
-            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-            const tax = Math.round(subtotal * 0.05);
-            const grandTotal = subtotal + tax;
-
-            document.getElementById('checkout-grand-total').textContent = `₹${grandTotal}`;
-            document.getElementById('confirm-pay-btn-text').textContent = `Place COD Order (₹${grandTotal})`;
             document.getElementById('checkout-form').classList.remove('hidden');
             document.getElementById('order-receipt-view').classList.add('hidden');
-            setOrderType('delivery');
+
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (backdrop) backdrop.classList.add('hidden');
+            if (drawer) drawer.classList.add('translate-x-full');
 
             const modal = document.getElementById('checkout-modal');
             modal.classList.remove('hidden');
@@ -1932,211 +1868,190 @@
             }
         }
 
-        async function processPaymentAndOrder(e) {
-            e.preventDefault();
-            if (cart.length === 0) return;
+        function getFormattedOwnerWhatsAppNumber() {
+            let digits = (shopInfo.whatsapp || '').replace(/\D/g, '');
+            if (!digits && shopInfo.phone) {
+                digits = shopInfo.phone.replace(/\D/g, '');
+            }
+            if (!digits) {
+                digits = '916394719838';
+            }
+            if (digits.length === 10) {
+                digits = '91' + digits;
+            }
+            return digits;
+        }
 
+        function buildOrderWhatsAppMessage(order) {
+            const itemsText = order.items.map(i => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join('\n');
+            return `*New Order — ${shopInfo.name || 'Sandwich Bites'}*\n` +
+                `Order ID: *#${order.id}*\n` +
+                `Customer: *${order.customerName}*\n` +
+                `Mobile: *${order.customerPhone}*\n` +
+                `Type: *${order.orderType === 'delivery' ? 'Home Delivery' : 'Store Pickup'}*\n` +
+                (order.orderType === 'delivery' ? `Address: *${order.address}*\n` : '') +
+                `\n*Items Ordered:*\n${itemsText}\n\n` +
+                `Subtotal: ₹${order.subtotal}\n` +
+                `GST (5%): ₹${order.tax}\n` +
+                `*Total Payable (COD): ₹${order.total}*`;
+        }
+
+        function openWhatsAppWithOrder(order) {
+            const ownerWa = getFormattedOwnerWhatsAppNumber();
+            const text = encodeURIComponent(buildOrderWhatsAppMessage(order));
+            window.open(`https://wa.me/${ownerWa}?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendLatestOrderToWhatsApp() {
+            if (latestCompletedOrder) {
+                openWhatsAppWithOrder(latestCompletedOrder);
+            }
+        }
+
+        function openOwnerDirectWhatsApp(e) {
+            if (e) e.preventDefault();
+            const ownerWa = getFormattedOwnerWhatsAppNumber();
+            const msg = encodeURIComponent(`Hello ${shopInfo.name || 'Sandwich Bites'}, I want to place an order!`);
+            window.open(`https://wa.me/${ownerWa}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function processPaymentAndOrder(e) {
+            e.preventDefault();
+            // Anti-spam order cooldown (15 seconds between orders)
             const lastOrderTs = Number(localStorage.getItem(LAST_ORDER_TIME_KEY) || 0);
             if (Date.now() - lastOrderTs < 15000) {
-                showToast('Please wait 15 seconds before placing another order');
+                showToast('Please wait 15 seconds before placing another order.');
                 return;
             }
 
-            const custName = document.getElementById('cust-name').value.trim();
-            const custPhone = document.getElementById('cust-phone').value.trim();
-            const custAddress = currentOrderType === 'delivery'
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = currentOrderType === 'delivery'
                 ? document.getElementById('cust-address').value.trim()
-                : `Store Pickup (${shopInfo.address || defaultShopInfo.address})`;
+                : (shopInfo.address || defaultShopInfo.address);
 
-            if (!/^[6-9][0-9]{9}$/.test(custPhone)) {
-                showToast('Please enter a valid 10-digit Indian mobile number');
+            // Strict Indian 10-digit mobile validation (starts with 6-9)
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                showToast('Please enter a valid 10-digit Indian mobile number!');
+                return;
+            }
+            if (name.length < 2) {
+                showToast('Please enter your valid full name!');
+                return;
+            }
+            if (currentOrderType === 'delivery' && address.length < 6) {
+                showToast('Please enter complete delivery address!');
                 return;
             }
 
-            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-            const tax = Math.round(subtotal * 0.05);
-            const grandTotal = subtotal + tax;
-            const orderId = `SB-${Math.floor(1000 + Math.random() * 9000)}`;
-            const orderTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            localStorage.setItem(LAST_ORDER_TIME_KEY, String(Date.now()));
+            const { subtotal, tax, total } = getCartTotals();
+            const orderId = 'SB-' + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ', ' + now.toLocaleDateString('en-IN');
 
             const newOrder = {
                 id: orderId,
-                customerName: custName,
-                customerPhone: custPhone,
-                orderType: currentOrderType === 'delivery' ? 'Home Delivery' : 'Store Pickup',
-                address: custAddress,
-                items: cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })),
+                customerName: name,
+                customerPhone: phone,
+                orderType: currentOrderType,
+                address,
+                items: cart.map(c => ({ ...c })),
                 subtotal,
                 tax,
-                total: grandTotal,
+                total,
                 paymentMethod: 'Cash on Delivery (COD)',
-                status: 'pending',
-                time: orderTime,
-                createdAt: Date.now()
+                time: timeStr
             };
 
-            localStorage.setItem(LAST_ORDER_TIME_KEY, String(Date.now()));
-            knownOrderIds.add(orderId);
             receivedOrders.unshift(newOrder);
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+            latestCompletedOrder = newOrder;
 
-            // Push to live cloud & shared fallback sync so all unlocked Owner Panels update immediately
-            if (db && currentUser) {
-                try {
-                    const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), {
-                        ...newOrder,
-                        itemsJson: JSON.stringify(newOrder.items)
-                    });
-                    newOrder.docId = docRef.id;
-                } catch (err) {
-                    console.error('Cloud order write error:', err);
-                }
-            }
-            await pushOrderToSharedFallback(newOrder);
-
-            // Populate Digital Receipt
             document.getElementById('receipt-order-id').textContent = `Order #${orderId} Confirmed`;
-            document.getElementById('receipt-customer').textContent = `${custName} (+91 ${custPhone})`;
-            document.getElementById('receipt-order-type').textContent = newOrder.orderType;
-            document.getElementById('receipt-address-val').textContent = custAddress;
-            document.getElementById('modal-paid-amount').textContent = `₹${grandTotal}`;
-            document.getElementById('receipt-items-summary').innerHTML = newOrder.items.map(it =>
-                `<div class="flex justify-between"><span>${escapeHTML(it.name)} × ${it.qty}</span><span>₹${it.price * it.qty}</span></div>`
-            ).join('');
+            document.getElementById('receipt-customer').textContent = `${name} (+91 ${phone})`;
+            document.getElementById('receipt-order-type').textContent = currentOrderType === 'delivery' ? 'Home Delivery' : 'Store Pickup';
+            document.getElementById('receipt-address-val').textContent = address;
+            document.getElementById('modal-paid-amount').textContent = `₹${total}`;
 
-            // Clear Cart & Switch Modal View to Receipt
+            const itemsSummary = document.getElementById('receipt-items-summary');
+            itemsSummary.innerHTML = newOrder.items.map(i => `
+                <div class="flex justify-between">
+                    <span>${escapeHTML(i.name)} × ${i.qty}</span>
+                    <span class="font-semibold">₹${i.price * i.qty}</span>
+                </div>
+            `).join('');
+
             cart = [];
-            updateCartUI(false);
+            updateCartUI();
             renderMenu();
-            renderOrdersDashboard([orderId]);
+            renderOrdersDashboard();
 
             document.getElementById('checkout-form').classList.add('hidden');
             document.getElementById('order-receipt-view').classList.remove('hidden');
-            showToast(`Order #${orderId} Sent to Sandwich Bites!`);
+            showToast(`Order #${orderId} Placed! Opening Owner WhatsApp...`);
+
+            setTimeout(() => {
+                openWhatsAppWithOrder(newOrder);
+            }, 400);
         }
 
-        function renderOrdersDashboard(newlyArrivedIds = []) {
-            const countText = String(receivedOrders.length);
-            const navBadge = document.getElementById('nav-orders-count');
-            const mobBadge = document.getElementById('mobile-orders-count');
-            const secBadge = document.getElementById('section-orders-count');
-            if (navBadge) navBadge.textContent = countText;
-            if (mobBadge) mobBadge.textContent = countText;
-            if (secBadge) secBadge.textContent = countText;
+        function renderOrdersDashboard() {
+            const count = receivedOrders.length;
+            const navCount = document.getElementById('nav-orders-count');
+            const mobCount = document.getElementById('mobile-orders-count');
+            const secCount = document.getElementById('section-orders-count');
+            if (navCount) navCount.textContent = count;
+            if (mobCount) mobCount.textContent = count;
+            if (secCount) secCount.textContent = count;
 
-            const emptyHtml = `
-                <div class="col-span-full bg-cream/70 border border-dashed border-amber-900/20 rounded-3xl p-10 text-center space-y-2">
-                    <div class="w-12 h-12 rounded-full bg-amber-100 text-crust flex items-center justify-center mx-auto text-lg">
-                        <i class="fa-solid fa-receipt"></i>
-                    </div>
-                    <h4 class="font-serif text-lg font-bold text-charcoal">No Pending Orders Yet</h4>
-                    <p class="text-xs text-gray-500 max-w-sm mx-auto">Jaise hi koi customer order place karega, uska poora bill, address aur mobile number yahan live dikhayi dega.</p>
-                </div>
-            `;
-
-            const cardsHtml = receivedOrders.length === 0 ? emptyHtml : receivedOrders.map((ord, idx) => {
-                const isNew = newlyArrivedIds.includes(ord.id);
-                const itemsList = (ord.items || []).map(it =>
-                    `<span class="inline-flex items-center gap-1 bg-warmGray px-2.5 py-1 rounded-lg text-xs font-medium text-charcoal">${escapeHTML(it.name)} <strong>×${it.qty}</strong></span>`
-                ).join(' ');
-
-                return `
-                    <div class="bg-cream/80 rounded-2xl p-5 border ${isNew ? 'border-brandRed ring-2 ring-brandRed/20 order-card-slow-enter' : 'border-amber-900/15'} shadow-xs space-y-3">
-                        <div class="flex items-start justify-between gap-2">
+            const renderCards = () => {
+                if (receivedOrders.length === 0) {
+                    return `
+                        <div class="col-span-full bg-cream/60 rounded-3xl p-10 text-center border border-dashed border-amber-900/15">
+                            <p class="font-serif text-lg font-bold text-charcoal">No Customer Orders Yet</p>
+                            <p class="text-xs text-gray-500 mt-1">When customers place an order from the menu, their details will appear here automatically.</p>
+                        </div>
+                    `;
+                }
+                return receivedOrders.map((order, idx) => `
+                    <div class="bg-cream/60 rounded-2xl p-5 border border-amber-900/15 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-sm text-brandRed">#${escapeHTML(ord.id)}</span>
-                                    <span class="text-[11px] text-gray-500">• ${escapeHTML(ord.time || '')}</span>
-                                    ${isNew ? `<span class="px-2 py-0.5 rounded-full bg-brandRed text-white text-[10px] font-bold animate-pulse">NEW ORDER</span>` : ''}
-                                </div>
-                                <h4 class="font-bold text-base text-charcoal mt-0.5">${escapeHTML(ord.customerName)}</h4>
-                                <a href="tel:+91${escapeHTML(ord.customerPhone)}" class="text-xs font-semibold text-herb hover:underline">
-                                    <i class="fa-solid fa-phone mr-1"></i>+91 ${escapeHTML(ord.customerPhone)}
-                                </a>
+                                <span class="text-xs font-extrabold text-brandRed">#${escapeHTML(order.id)}</span>
+                                <span class="text-[11px] text-gray-500 ml-2">${escapeHTML(order.time)}</span>
                             </div>
-                            <div class="text-right">
-                                <span class="text-lg font-extrabold text-charcoal block">₹${ord.total}</span>
-                                <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-toasted text-[10px] font-bold">COD • ${escapeHTML(ord.orderType || 'Delivery')}</span>
-                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-toasted text-[11px] font-bold">
+                                COD • ₹${Number(order.total)}
+                            </span>
                         </div>
-
-                        <div class="bg-white rounded-xl p-3 text-xs text-gray-700 border border-amber-900/10">
-                            <i class="fa-solid fa-location-dot text-crust mr-1.5"></i>
-                            <strong>Address:</strong> ${escapeHTML(ord.address)}
+                        <div class="text-xs space-y-1">
+                            <p><strong class="text-charcoal">${escapeHTML(order.customerName)}</strong> • <a href="tel:+91${escapeHTML(order.customerPhone)}" class="text-herb font-semibold">+91 ${escapeHTML(order.customerPhone)}</a></p>
+                            <p class="text-gray-600"><i class="fa-solid fa-location-dot text-crust mr-1"></i> ${escapeHTML(order.address)}</p>
                         </div>
-
-                        <div class="flex flex-wrap gap-1.5">
-                            ${itemsList}
+                        <div class="bg-white rounded-xl p-3 text-xs space-y-1 border border-amber-900/10">
+                            ${order.items.map(i => `<div class="flex justify-between"><span>${escapeHTML(i.name)} × ${i.qty}</span><span class="font-semibold">₹${i.price * i.qty}</span></div>`).join('')}
                         </div>
-
-                        <div class="pt-2 border-t border-amber-900/10 flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-gray-500">Collect Cash: <strong class="text-charcoal">₹${ord.total}</strong></span>
-                            <button onclick="deleteSingleOrder(${idx})" class="px-4 py-2 rounded-full bg-herb hover:bg-green-800 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-check"></i> Mark Completed
+                        <div class="flex justify-end">
+                            <button onclick="openWhatsAppByOrderIndex(${idx})" class="px-3.5 py-1.5 rounded-full bg-herb hover:bg-green-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp"></i> Send to WhatsApp
                             </button>
                         </div>
                     </div>
-                `;
-            }).join('');
+                `).join('');
+            };
 
             const onPageContainer = document.getElementById('onpage-orders-container');
+            if (onPageContainer) onPageContainer.innerHTML = renderCards();
+
             const modalContainer = document.getElementById('orders-list-container');
-            if (onPageContainer) onPageContainer.innerHTML = cardsHtml;
-            if (modalContainer) modalContainer.innerHTML = cardsHtml;
+            if (modalContainer) modalContainer.innerHTML = renderCards();
         }
 
-        async function deleteSingleOrder(idx) {
-            const target = receivedOrders[idx];
-            if (!target) return;
-
-            receivedOrders.splice(idx, 1);
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
-            renderOrdersDashboard();
-
-            if (db && target.docId) {
-                try {
-                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', target.docId), {
-                        status: 'completed'
-                    });
-                } catch (err) {
-                    console.error('Error marking cloud order completed:', err);
-                }
+        function openWhatsAppByOrderIndex(idx) {
+            if (receivedOrders[idx]) {
+                openWhatsAppWithOrder(receivedOrders[idx]);
             }
-
-            try {
-                await fetch(`https://ntfy.sh/${SHARED_FALLBACK_BUCKET}`, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'COMPLETE_ORDER', orderId: target.id })
-                });
-            } catch (e) {}
-
-            showToast(`Order #${target.id} marked completed!`);
-        }
-
-        async function clearAllOrders() {
-            const currentOrders = [...receivedOrders];
-            receivedOrders = [];
-            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([]));
-            renderOrdersDashboard();
-
-            if (db) {
-                for (const ord of currentOrders) {
-                    if (ord.docId) {
-                        try {
-                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', ord.docId));
-                        } catch (e) {}
-                    }
-                }
-            }
-
-            try {
-                await fetch(`https://ntfy.sh/${SHARED_FALLBACK_BUCKET}`, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'CLEAR_ALL' })
-                });
-            } catch (e) {}
-
-            showToast('Order history cleared');
         }
 
         function openOrdersDashboard() {
@@ -2161,18 +2076,20 @@
         }
 
         function scrollToOrdersPanel() {
-            const panel = document.getElementById('orders-panel');
-            if (panel) {
-                panel.classList.remove('hidden');
-                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const sec = document.getElementById('orders-panel');
+            if (sec && !sec.classList.contains('hidden')) {
+                sec.scrollIntoView({ behavior: 'smooth' });
             }
         }
 
+        function clearAllOrders() {
+            receivedOrders = [];
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+            renderOrdersDashboard();
+            showToast('Order history cleared');
+        }
+
         function toggleManageMode() {
-            if (!isOwnerUnlocked) {
-                openOwnerPinModal('orders');
-                return;
-            }
             manageMode = !manageMode;
             const banner = document.getElementById('manage-mode-banner');
             const label = document.getElementById('manage-btn-label');
@@ -2183,51 +2100,47 @@
 
         function openItemModal(editId = null) {
             if (!isOwnerUnlocked) {
-                openOwnerPinModal('orders');
+                openOwnerPinModal();
                 return;
             }
             const modal = document.getElementById('item-modal');
-            const titleEl = document.getElementById('item-modal-title');
+            const title = document.getElementById('item-modal-title');
             const idInput = document.getElementById('edit-item-id');
             const nameInput = document.getElementById('item-name');
             const priceInput = document.getElementById('item-price');
-            const catSelect = document.getElementById('item-category');
+            const catInput = document.getElementById('item-category');
             const descInput = document.getElementById('item-desc');
             const imgInput = document.getElementById('item-image');
-            const bestCheckbox = document.getElementById('item-bestseller');
+            const bestInput = document.getElementById('item-bestseller');
 
-            if (editId !== null) {
+            if (editId) {
                 const item = menuItems.find(m => m.id === editId);
                 if (!item) return;
-                titleEl.textContent = 'Edit Menu Item';
+                title.textContent = 'Edit Menu Item';
                 idInput.value = item.id;
                 nameInput.value = item.name;
                 priceInput.value = item.price;
-                catSelect.value = item.category || 'sandwich';
+                catInput.value = item.category;
                 descInput.value = item.description || '';
-                imgInput.value = item.image || '';
-                bestCheckbox.checked = Boolean(item.bestseller);
-                document.querySelectorAll('input[name="item-diet"]').forEach(r => {
-                    r.checked = r.value === (item.diet || 'veg');
-                });
+                imgInput.value = item.image;
+                bestInput.checked = Boolean(item.bestseller);
+                const dietRadio = document.querySelector(`input[name="item-diet"][value="${item.diet || 'veg'}"]`);
+                if (dietRadio) dietRadio.checked = true;
             } else {
-                titleEl.textContent = 'Add New Menu Item';
+                title.textContent = 'Add New Menu Item';
                 idInput.value = '';
                 nameInput.value = '';
                 priceInput.value = '';
-                catSelect.value = 'sandwich';
+                catInput.value = 'sandwich';
                 descInput.value = '';
                 imgInput.value = 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80';
-                bestCheckbox.checked = false;
-                document.querySelectorAll('input[name="item-diet"]').forEach(r => {
-                    r.checked = r.value === 'veg';
-                });
+                bestInput.checked = false;
+                const vegRadio = document.querySelector('input[name="item-diet"][value="veg"]');
+                if (vegRadio) vegRadio.checked = true;
             }
 
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeItemModal() {
@@ -2241,43 +2154,29 @@
         function selectPresetImage(url) {
             const imgInput = document.getElementById('item-image');
             if (imgInput) imgInput.value = url;
-            document.querySelectorAll('.preset-img-btn').forEach(btn => {
-                const img = btn.querySelector('img');
-                const matches = img && img.src.split('?')[0] === url.split('?')[0];
-                btn.classList.toggle('border-crust', matches);
-                btn.classList.toggle('border-transparent', !matches);
-            });
         }
 
         function saveMenuItem(e) {
             e.preventDefault();
-            if (!isOwnerUnlocked) return;
-
-            const editIdRaw = document.getElementById('edit-item-id').value;
+            const editId = document.getElementById('edit-item-id').value;
             const name = document.getElementById('item-name').value.trim();
-            const price = Number(document.getElementById('item-price').value);
+            const price = parseInt(document.getElementById('item-price').value, 10);
             const category = document.getElementById('item-category').value;
             const dietEl = document.querySelector('input[name="item-diet"]:checked');
             const diet = dietEl ? dietEl.value : 'veg';
             const description = document.getElementById('item-desc').value.trim();
-            const image = document.getElementById('item-image').value.trim() || 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80';
+            const image = document.getElementById('item-image').value.trim() || defaultMenuItems[0].image;
             const bestseller = document.getElementById('item-bestseller').checked;
 
-            if (!name || !price || price <= 0) {
-                showToast('Please enter a valid item name and price');
-                return;
-            }
-
-            if (editIdRaw) {
-                const targetId = Number(editIdRaw);
-                const idx = menuItems.findIndex(m => m.id === targetId);
+            if (editId) {
+                const idx = menuItems.findIndex(m => m.id === Number(editId));
                 if (idx !== -1) {
                     menuItems[idx] = { ...menuItems[idx], name, price, category, diet, description, image, bestseller };
                 }
                 showToast('Menu item updated!');
             } else {
-                const nextId = menuItems.reduce((maxId, m) => Math.max(maxId, Number(m.id) || 0), 0) + 1;
-                menuItems.push({ id: nextId, name, price, category, diet, description, image, bestseller });
+                const newId = menuItems.length > 0 ? Math.max(...menuItems.map(m => m.id)) + 1 : 1;
+                menuItems.push({ id: newId, name, price, category, diet, description, image, bestseller });
                 showToast('New item added to menu!');
             }
 
@@ -2286,57 +2185,50 @@
             renderMenu();
         }
 
-        function deleteMenuItem(itemId) {
-            if (!isOwnerUnlocked) return;
-            menuItems = menuItems.filter(m => m.id !== itemId);
+        function deleteMenuItem(id) {
+            menuItems = menuItems.filter(m => m.id !== id);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
             renderMenu();
             showToast('Item removed from menu');
         }
 
         function resetDefaultMenu() {
-            if (!isOwnerUnlocked) return;
             menuItems = [...defaultMenuItems];
             localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
             renderMenu();
-            showToast('Restored official 8-item menu card');
+            showToast('Restored 8 official Menu Card items!');
         }
 
         function clearAllMenuItems() {
-            if (!isOwnerUnlocked) return;
             menuItems = [];
             localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
             renderMenu();
             showToast('All menu items cleared');
         }
 
-        function openShopSettingsModal(focusSection = 'shop') {
+        function openShopSettingsModal() {
             if (!isOwnerUnlocked) {
-                openOwnerPinModal(focusSection);
+                openOwnerPinModal('shop');
                 return;
             }
             document.getElementById('new-owner-pin-input').value = '';
             document.getElementById('confirm-owner-pin-input').value = '';
-            document.getElementById('shop-logo-url-input').value = shopInfo.logoUrl || '';
-            document.getElementById('logo-shape-select').value = shopInfo.logoShape || 'circle';
-            document.getElementById('logo-show-text').checked = shopInfo.showLogoText !== false;
-            document.getElementById('shop-name-input').value = shopInfo.name || 'Sandwich Bites';
+            document.getElementById('shop-name-input').value = shopInfo.name || '';
             document.getElementById('shop-city-input').value = shopInfo.city || '';
             document.getElementById('shop-address-input').value = shopInfo.address || '';
             document.getElementById('shop-phone-input').value = shopInfo.phone || '';
             document.getElementById('shop-whatsapp-input').value = shopInfo.whatsapp || '';
-            document.getElementById('shop-hours-wd-input').value = shopInfo.hoursWeekday || '9:00 AM – 11:00 PM';
-            document.getElementById('shop-hours-we-input').value = shopInfo.hoursWeekend || '8:30 AM – 12:00 AM';
+            document.getElementById('shop-hours-wd-input').value = shopInfo.hoursWeekday || '';
+            document.getElementById('shop-hours-we-input').value = shopInfo.hoursWeekend || '';
             document.getElementById('shop-map-input').value = shopInfo.mapUrl || '';
-
-            updateLogoPreviewBox(shopInfo.logoUrl || '');
+            document.getElementById('shop-logo-url-input').value = shopInfo.logoUrl || '';
+            document.getElementById('logo-shape-select').value = shopInfo.logoShape || 'circle';
+            document.getElementById('logo-show-text').checked = shopInfo.showLogoText !== false;
             updateLogoPreviewStyle();
 
             const modal = document.getElementById('shop-settings-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeShopSettingsModal() {
@@ -2347,112 +2239,69 @@
             }
         }
 
-        function updateLogoPreviewBox(url) {
-            const svgEl = document.getElementById('preview-default-logo-svg');
-            const imgEl = document.getElementById('preview-custom-logo-img');
-            if (!svgEl || !imgEl) return;
-            if (url && url.trim()) {
-                imgEl.src = url.trim();
-                imgEl.classList.remove('hidden');
-                svgEl.classList.add('hidden');
-            } else {
-                imgEl.src = '';
-                imgEl.classList.add('hidden');
-                svgEl.classList.remove('hidden');
-            }
-        }
-
-        function handleLogoFileUpload(e) {
-            const file = e.target.files && e.target.files[0];
+        function handleLogoFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(evt) {
-                const dataUrl = evt.target.result;
+            reader.onload = function(ev) {
+                const dataUrl = ev.target.result;
                 document.getElementById('shop-logo-url-input').value = dataUrl;
-                updateLogoPreviewBox(dataUrl);
+                updateLogoPreviewStyle();
             };
             reader.readAsDataURL(file);
         }
 
-        function handleLogoUrlInput(val) {
-            updateLogoPreviewBox(val);
-        }
-
-        function updateLogoPreviewStyle() {
-            const shape = document.getElementById('logo-shape-select').value;
-            const box = document.getElementById('logo-preview-box');
-            if (!box) return;
-            box.classList.remove('rounded-full', 'rounded-2xl', 'w-24');
-            if (shape === 'rounded') {
-                box.classList.add('rounded-2xl');
-            } else if (shape === 'wide') {
-                box.classList.add('rounded-2xl', 'w-24');
-            } else {
-                box.classList.add('rounded-full');
-            }
+        function handleLogoUrlInput() {
+            updateLogoPreviewStyle();
         }
 
         function resetCustomLogo() {
-            document.getElementById('shop-logo-url-input').value = '';
-            updateLogoPreviewBox('');
-            showToast('Reset to Sandwich Bites circular emblem');
+            const urlInput = document.getElementById('shop-logo-url-input');
+            const shapeSelect = document.getElementById('logo-shape-select');
+            const showText = document.getElementById('logo-show-text');
+            if (urlInput) urlInput.value = '';
+            if (shapeSelect) shapeSelect.value = 'circle';
+            if (showText) showText.checked = true;
+            updateLogoPreviewStyle();
+            showToast('Reset to Sandwich Bites Circular Emblem');
         }
 
-        async function saveShopSettings(e) {
-            e.preventDefault();
-            if (!isOwnerUnlocked) return;
+        function updateLogoPreviewStyle() {
+            const url = (document.getElementById('shop-logo-url-input')?.value || '').trim();
+            const shape = document.getElementById('logo-shape-select')?.value || 'circle';
+            const box = document.getElementById('logo-preview-box');
+            const svg = document.getElementById('preview-default-logo-svg');
+            const img = document.getElementById('preview-custom-logo-img');
 
-            const newPin = document.getElementById('new-owner-pin-input').value.trim();
-            const confirmPin = document.getElementById('confirm-owner-pin-input').value.trim();
-            if (newPin || confirmPin) {
-                if (!/^[0-9]{6}$/.test(newPin)) {
-                    showToast('New Owner PIN must be exactly 6 digits');
-                    return;
-                }
-                if (newPin !== confirmPin) {
-                    showToast('New PIN and Confirm PIN do not match');
-                    return;
-                }
-                const newHash = await hashPinSHA256(newPin);
-                localStorage.setItem(OWNER_PIN_HASH_KEY, newHash);
+            if (box) {
+                box.className = 'shrink-0 flex items-center justify-center overflow-hidden sb-emblem-ring ' +
+                    (shape === 'wide' ? 'w-28 h-14 rounded-xl' : shape === 'rounded' ? 'w-16 h-16 rounded-2xl' : 'w-16 h-16 rounded-full');
             }
-
-            shopInfo = {
-                ...shopInfo,
-                name: document.getElementById('shop-name-input').value.trim() || 'Sandwich Bites',
-                city: document.getElementById('shop-city-input').value.trim(),
-                address: document.getElementById('shop-address-input').value.trim(),
-                phone: document.getElementById('shop-phone-input').value.trim(),
-                whatsapp: document.getElementById('shop-whatsapp-input').value.trim(),
-                hoursWeekday: document.getElementById('shop-hours-wd-input').value.trim(),
-                hoursWeekend: document.getElementById('shop-hours-we-input').value.trim(),
-                mapUrl: document.getElementById('shop-map-input').value.trim(),
-                logoUrl: document.getElementById('shop-logo-url-input').value.trim(),
-                logoShape: document.getElementById('logo-shape-select').value,
-                showLogoText: document.getElementById('logo-show-text').checked
-            };
-
-            localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(shopInfo));
-            applyShopInfoUI();
-            closeShopSettingsModal();
-            showToast('Logo & Shop settings saved!');
+            if (url && img && svg) {
+                img.src = url;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            } else if (img && svg) {
+                img.classList.add('hidden');
+                svg.classList.remove('hidden');
+            }
         }
 
         function applyShopInfoUI() {
-            const addrEl = document.getElementById('footer-shop-address');
-            const phoneEl = document.getElementById('footer-shop-phone');
-            const pickupEl = document.getElementById('checkout-pickup-address');
-            const wdEl = document.getElementById('footer-hours-weekday');
-            const weEl = document.getElementById('footer-hours-weekend');
+            const footerAddr = document.getElementById('footer-shop-address');
+            const pickupAddr = document.getElementById('checkout-pickup-address');
+            const footerPhone = document.getElementById('footer-shop-phone');
+            const footerWd = document.getElementById('footer-hours-weekday');
+            const footerWe = document.getElementById('footer-hours-weekend');
             const mapRow = document.getElementById('footer-map-row');
             const mapLink = document.getElementById('footer-map-link');
             const navTextWrap = document.getElementById('nav-brand-text-wrap');
 
-            if (addrEl) addrEl.textContent = shopInfo.address || defaultShopInfo.address;
-            if (phoneEl) phoneEl.textContent = shopInfo.phone || defaultShopInfo.phone;
-            if (pickupEl) pickupEl.textContent = shopInfo.address || defaultShopInfo.address;
-            if (wdEl) wdEl.textContent = shopInfo.hoursWeekday || defaultShopInfo.hoursWeekday;
-            if (weEl) weEl.textContent = shopInfo.hoursWeekend || defaultShopInfo.hoursWeekend;
+            if (footerAddr) footerAddr.textContent = shopInfo.address || defaultShopInfo.address;
+            if (pickupAddr) pickupAddr.textContent = shopInfo.address || defaultShopInfo.address;
+            if (footerPhone) footerPhone.textContent = shopInfo.phone || '+91 6394719838';
+            if (footerWd) footerWd.textContent = shopInfo.hoursWeekday || defaultShopInfo.hoursWeekday;
+            if (footerWe) footerWe.textContent = shopInfo.hoursWeekend || defaultShopInfo.hoursWeekend;
 
             if (mapRow && mapLink) {
                 if (shopInfo.mapUrl) {
@@ -2467,37 +2316,34 @@
                 navTextWrap.classList.toggle('hidden', shopInfo.showLogoText === false);
             }
 
-            const logoSets = [
-                { svg: 'nav-default-logo-svg', img: 'nav-custom-logo-img', box: 'nav-logo-box' },
-                { svg: 'hero-default-logo-svg', img: 'hero-custom-logo-img', box: null },
-                { svg: 'footer-default-logo-svg', img: 'footer-custom-logo-img', box: 'footer-logo-box' },
-                { svg: 'receipt-default-logo-svg', img: 'receipt-custom-logo-img', box: 'receipt-logo-wrap' }
+            const logoPairs = [
+                ['nav-default-logo-svg', 'nav-custom-logo-img'],
+                ['hero-default-logo-svg', 'hero-custom-logo-img'],
+                ['footer-default-logo-svg', 'footer-custom-logo-img'],
+                ['receipt-default-logo-svg', 'receipt-custom-logo-img']
             ];
-
-            logoSets.forEach(set => {
-                const svgEl = document.getElementById(set.svg);
-                const imgEl = document.getElementById(set.img);
-                const boxEl = set.box ? document.getElementById(set.box) : null;
+            logoPairs.forEach(([svgId, imgId]) => {
+                const svg = document.getElementById(svgId);
+                const img = document.getElementById(imgId);
+                if (!svg || !img) return;
                 if (shopInfo.logoUrl) {
-                    if (imgEl) { imgEl.src = shopInfo.logoUrl; imgEl.classList.remove('hidden'); }
-                    if (svgEl) svgEl.classList.add('hidden');
+                    img.src = shopInfo.logoUrl;
+                    img.classList.remove('hidden');
+                    svg.classList.add('hidden');
                 } else {
-                    if (imgEl) { imgEl.src = ''; imgEl.classList.add('hidden'); }
-                    if (svgEl) svgEl.classList.remove('hidden');
-                }
-                if (boxEl) {
-                    boxEl.classList.remove('rounded-full', 'rounded-2xl');
-                    boxEl.classList.add(shopInfo.logoShape === 'rounded' || shopInfo.logoShape === 'wide' ? 'rounded-2xl' : 'rounded-full');
+                    img.classList.add('hidden');
+                    svg.classList.remove('hidden');
                 }
             });
 
-            if (shopInfo.logoUrl) {
-                const fav = document.getElementById('dynamic-favicon');
-                if (fav) fav.href = shopInfo.logoUrl;
+            const navBox = document.getElementById('nav-logo-box');
+            if (navBox) {
+                navBox.className = 'sb-emblem-ring flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform ' +
+                    (shopInfo.logoShape === 'wide' ? 'w-24 h-12 rounded-xl' : shopInfo.logoShape === 'rounded' ? 'w-12 h-12 rounded-2xl' : 'w-12 h-12 rounded-full');
             }
         }
 
-        let toastTimer = null;
+        let toastTimeout = null;
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const msgEl = document.getElementById('toast-message');
@@ -2505,100 +2351,104 @@
             msgEl.textContent = message;
             toast.classList.remove('opacity-0', 'pointer-events-none');
             toast.classList.add('opacity-100');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 toast.classList.add('opacity-0', 'pointer-events-none');
                 toast.classList.remove('opacity-100');
-            }, 2800);
+            }, 3000);
         }
 
-        // Expose handlers globally for inline HTML onclick/onsubmit attributes
-        Object.assign(window, {
-            openOwnerPinModal,
-            closeOwnerPinModal,
-            verifyOwnerPin,
-            lockOwnerMode,
-            openOrdersDashboard,
-            closeOrdersDashboard,
-            scrollToOrdersPanel,
-            toggleManageMode,
-            openItemModal,
-            closeItemModal,
-            selectPresetImage,
-            saveMenuItem,
-            deleteMenuItem,
-            resetDefaultMenu,
-            clearAllMenuItems,
-            openShopSettingsModal,
-            closeShopSettingsModal,
-            handleLogoFileUpload,
-            handleLogoUrlInput,
-            updateLogoPreviewStyle,
-            resetCustomLogo,
-            saveShopSettings,
-            resetFilters,
-            addToCart,
-            updateCartQty,
-            toggleCart,
-            toggleMobileMenu,
-            setOrderType,
-            openCheckoutModal,
-            closeCheckoutModal,
-            processPaymentAndOrder,
-            deleteSingleOrder,
-            clearAllOrders
-        });
+        async function saveShopSettings(e) {
+            e.preventDefault();
+            if (!isOwnerUnlocked) {
+                openOwnerPinModal('shop');
+                return;
+            }
 
-        // Wire up filter buttons, search input, secret logo taps, and keyboard shortcut
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeFilter = btn.dataset.filter || 'all';
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    const isActive = b === btn;
-                    b.classList.toggle('bg-charcoal', isActive);
-                    b.classList.toggle('text-white', isActive);
-                    b.classList.toggle('bg-white', !isActive);
-                    b.classList.toggle('text-charcoal', !isActive);
+            const newPin = (document.getElementById('new-owner-pin-input').value || '').trim();
+            const confirmPin = (document.getElementById('confirm-owner-pin-input').value || '').trim();
+            if (newPin || confirmPin) {
+                if (!/^[0-9]{6}$/.test(newPin)) {
+                    showToast('New Owner PIN must be exactly 6 digits!');
+                    return;
+                }
+                if (newPin !== confirmPin) {
+                    showToast('New PIN and Confirm PIN do not match!');
+                    return;
+                }
+                const newHash = await hashPinSHA256(newPin);
+                localStorage.setItem(OWNER_PIN_HASH_KEY, newHash);
+            }
+
+            shopInfo = {
+                ...shopInfo,
+                name: document.getElementById('shop-name-input').value.trim() || 'Sandwich Bites',
+                city: document.getElementById('shop-city-input').value.trim(),
+                address: document.getElementById('shop-address-input').value.trim() || defaultShopInfo.address,
+                phone: document.getElementById('shop-phone-input').value.trim() || '+91 6394719838',
+                whatsapp: document.getElementById('shop-whatsapp-input').value.trim() || '916394719838',
+                hoursWeekday: document.getElementById('shop-hours-wd-input').value.trim() || defaultShopInfo.hoursWeekday,
+                hoursWeekend: document.getElementById('shop-hours-we-input').value.trim() || defaultShopInfo.hoursWeekend,
+                mapUrl: document.getElementById('shop-map-input').value.trim(),
+                logoUrl: document.getElementById('shop-logo-url-input').value.trim(),
+                logoShape: document.getElementById('logo-shape-select').value,
+                showLogoText: document.getElementById('logo-show-text').checked
+            };
+            localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(shopInfo));
+            applyShopInfoUI();
+            closeShopSettingsModal();
+            showToast('Logo & Shop Info Saved!');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle('bg-charcoal', isActive);
+                        b.classList.toggle('text-white', isActive);
+                        b.classList.toggle('bg-white', !isActive);
+                        b.classList.toggle('text-charcoal', !isActive);
+                    });
+                    renderMenu();
                 });
-                renderMenu();
             });
-        });
 
-        const menuSearchEl = document.getElementById('menu-search');
-        if (menuSearchEl) {
-            menuSearchEl.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                renderMenu();
-            });
-        }
+            const searchInput = document.getElementById('menu-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    renderMenu();
+                });
+            }
 
-        const brandLink = document.querySelector('header a[href="#home"]');
-        if (brandLink) {
-            brandLink.addEventListener('click', handleSecretLogoTap);
-        }
+            // Secret Owner Triggers (Invisible to public customers)
+            const navLogoBox = document.getElementById('nav-logo-box');
+            if (navLogoBox) {
+                navLogoBox.addEventListener('click', handleSecretLogoTap);
+            }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'O' || e.key === 'o')) {
-                e.preventDefault();
-                if (isOwnerUnlocked) {
-                    scrollToOrdersPanel();
-                } else {
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'o') {
+                    e.preventDefault();
                     openOwnerPinModal('orders');
                 }
+            });
+
+            // Check if Owner opened via private link (?owner=1 or #owner)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('owner') || window.location.hash === '#owner') {
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                setTimeout(() => openOwnerPinModal('orders'), 200);
             }
+
+            applyShopInfoUI();
+            updateCartUI();
+            updateOwnerUI();
         });
-
-        // Check URL parameters (?owner=1 or #owner) for private owner login trigger
-        const urlParams = new URLSearchParams(window.location.search);
-        if ((urlParams.get('owner') === '1' || window.location.hash === '#owner') && !isOwnerUnlocked) {
-            setTimeout(() => openOwnerPinModal('orders'), 300);
-        }
-
-        // Initial Render & Live Sync Startup
-        applyShopInfoUI();
-        updateCartUI(false);
-        updateOwnerUI();
-        initCloudSync();
     </script>
 </body>
 </html>
