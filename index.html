@@ -66,6 +66,19 @@
         .cart-bounce {
             animation: pulseCart 0.35s ease-in-out;
         }
+        @keyframes slowRevealOrder {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .order-card-slow-enter {
+            animation: slowRevealOrder 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
         /* Brand Logo Emblem Styling matching the Sandwich Bites circular logo */
         .sb-emblem-ring {
             background: radial-gradient(circle at 50% 35%, #FFFFFF 55%, #FFF6EB 100%);
@@ -495,6 +508,7 @@
                     <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brandRed">
                         <span class="w-2 h-2 rounded-full bg-brandRed animate-ping"></span>
                         Shop Owner & Kitchen Panel
+                        <span id="live-sync-status-badge" class="ml-1 px-2.5 py-0.5 rounded-full bg-herbLight text-herb text-[10px] font-bold tracking-normal uppercase">Live Sync Active</span>
                     </span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
                         Received Customer Orders (<span id="section-orders-count">0</span>)
@@ -1434,10 +1448,46 @@
         let inactivityTimer = null;
         let logoTapCount = 0;
         let logoTapResetTimer = null;
+        let isCloudReady = false;
+        let knownOrderIds = new Set(receivedOrders.map(o => o.id));
+
+        function playGentleOrderChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                [587.33, 880].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.18);
+                    gain.gain.setValueAtTime(0.001, now + i * 0.18);
+                    gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.18 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.18);
+                    osc.stop(now + i * 0.18 + 0.46);
+                });
+            } catch (e) {}
+        }
+
+        function updateSyncStatusBadge(text, isOnline) {
+            const badge = document.getElementById('live-sync-status-badge');
+            if (!badge) return;
+            badge.textContent = text;
+            badge.className = isOnline
+                ? 'ml-1 px-2.5 py-0.5 rounded-full bg-herbLight text-herb text-[10px] font-bold tracking-normal uppercase'
+                : 'ml-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-toasted text-[10px] font-bold tracking-normal uppercase';
+        }
 
         async function initCloudSync() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    updateSyncStatusBadge('Device Sync Mode', false);
+                    return;
+                }
                 const firebaseConfig = JSON.parse(__firebase_config);
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
@@ -1451,9 +1501,12 @@
                     currentUser = cred.user;
                 }
 
+                isCloudReady = true;
+                updateSyncStatusBadge('Live Cloud Connected', true);
                 startLiveOrdersListener();
             } catch (err) {
                 console.error('Cloud sync initialization failed, falling back to local storage:', err);
+                updateSyncStatusBadge('Device Sync Mode', false);
             }
         }
 
@@ -1464,41 +1517,62 @@
             const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
             unsubscribeOrders = onSnapshot(ordersCol, (snapshot) => {
                 const cloudOrders = [];
+                const completedIds = new Set();
+
                 snapshot.forEach((docSnap) => {
                     const data = docSnap.data();
-                    if (data && data.status !== 'completed') {
-                        let parsedItems = [];
-                        try {
-                            parsedItems = typeof data.itemsJson === 'string' ? JSON.parse(data.itemsJson) : (data.items || []);
-                        } catch (e) {
-                            parsedItems = [];
-                        }
-                        cloudOrders.push({
-                            docId: docSnap.id,
-                            id: data.id || 'SB-0000',
-                            customerName: data.customerName || 'Customer',
-                            customerPhone: data.customerPhone || '',
-                            orderType: data.orderType || 'delivery',
-                            address: data.address || '',
-                            items: parsedItems,
-                            subtotal: Number(data.subtotal || 0),
-                            tax: Number(data.tax || 0),
-                            total: Number(data.total || 0),
-                            paymentMethod: data.paymentMethod || 'Cash on Delivery (COD)',
-                            time: data.time || '',
-                            createdAt: Number(data.createdAt || 0)
-                        });
+                    if (!data) return;
+                    if (data.status === 'completed') {
+                        if (data.id) completedIds.add(data.id);
+                        return;
+                    }
+                    let parsedItems = [];
+                    try {
+                        parsedItems = typeof data.itemsJson === 'string' ? JSON.parse(data.itemsJson) : (data.items || []);
+                    } catch (e) {
+                        parsedItems = [];
+                    }
+                    cloudOrders.push({
+                        docId: docSnap.id,
+                        id: data.id || 'SB-0000',
+                        customerName: data.customerName || 'Customer',
+                        customerPhone: data.customerPhone || '',
+                        orderType: data.orderType || 'delivery',
+                        address: data.address || '',
+                        items: parsedItems,
+                        subtotal: Number(data.subtotal || 0),
+                        tax: Number(data.tax || 0),
+                        total: Number(data.total || 0),
+                        paymentMethod: data.paymentMethod || 'Cash on Delivery (COD)',
+                        time: data.time || '',
+                        createdAt: Number(data.createdAt || 0)
+                    });
+                });
+
+                // Merge cloud orders with any pending local orders not yet uploaded
+                const mergedMap = new Map();
+                cloudOrders.forEach(o => mergedMap.set(o.id, o));
+                receivedOrders.forEach(localOrder => {
+                    if (!completedIds.has(localOrder.id) && !mergedMap.has(localOrder.id)) {
+                        mergedMap.set(localOrder.id, localOrder);
                     }
                 });
 
-                cloudOrders.sort((a, b) => b.createdAt - a.createdAt);
-                const prevCount = receivedOrders.length;
-                receivedOrders = cloudOrders;
-                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
-                renderOrdersDashboard();
+                const finalOrders = Array.from(mergedMap.values()).sort((a, b) => b.createdAt - a.createdAt);
+                const newlyArrived = finalOrders.filter(o => !knownOrderIds.has(o.id));
+                finalOrders.forEach(o => knownOrderIds.add(o.id));
 
-                if (isOwnerUnlocked && cloudOrders.length > prevCount && prevCount !== 0) {
-                    showToast('New Customer Order Received!');
+                receivedOrders = finalOrders;
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
+                renderOrdersDashboard(newlyArrived.map(o => o.id));
+
+                if (isOwnerUnlocked && newlyArrived.length > 0) {
+                    playGentleOrderChime();
+                    showToast(`New Order #${newlyArrived[0].id} Arrived!`);
+                    const panel = document.getElementById('orders-panel');
+                    if (panel && !panel.classList.contains('hidden')) {
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 }
             }, (error) => {
                 console.error('Live orders listener error:', error);
@@ -2023,10 +2097,13 @@
             };
 
             // Sync order directly to live cloud database so Owner sees it immediately across devices
+            if (!db || !currentUser) {
+                await initCloudSync();
+            }
             if (db && currentUser) {
                 try {
                     const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-                    await addDoc(ordersCol, {
+                    const docRef = await addDoc(ordersCol, {
                         id: newOrder.id,
                         customerName: newOrder.customerName,
                         customerPhone: newOrder.customerPhone,
@@ -2041,11 +2118,13 @@
                         createdAt: newOrder.createdAt,
                         status: 'pending'
                     });
+                    newOrder.docId = docRef.id;
                 } catch (err) {
                     console.error('Cloud order write failed:', err);
                 }
             }
 
+            knownOrderIds.add(newOrder.id);
             receivedOrders.unshift(newOrder);
             localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(receivedOrders));
             latestCompletedOrder = newOrder;
@@ -2067,7 +2146,7 @@
             cart = [];
             updateCartUI();
             renderMenu();
-            renderOrdersDashboard();
+            renderOrdersDashboard([newOrder.id]);
 
             if (submitBtn) submitBtn.disabled = false;
             document.getElementById('checkout-form').classList.add('hidden');
@@ -2075,7 +2154,8 @@
             showToast(`Order #${orderId} Placed Successfully!`);
         }
 
-        function renderOrdersDashboard() {
+        function renderOrdersDashboard(highlightIds = []) {
+            const highlightSet = new Set(highlightIds);
             const count = receivedOrders.length;
             const navCount = document.getElementById('nav-orders-count');
             const mobCount = document.getElementById('mobile-orders-count');
@@ -2093,12 +2173,15 @@
                         </div>
                     `;
                 }
-                return receivedOrders.map((order, idx) => `
-                    <div class="bg-cream/60 rounded-2xl p-5 border border-amber-900/15 space-y-3">
+                return receivedOrders.map((order, idx) => {
+                    const isFresh = highlightSet.has(order.id) || (Date.now() - Number(order.createdAt || 0) < 120000);
+                    return `
+                    <div style="animation-delay: ${Math.min(idx * 120, 600)}ms;" class="order-card-slow-enter bg-cream/70 rounded-2xl p-5 border ${isFresh ? 'border-brandRed/40 ring-2 ring-brandRed/15' : 'border-amber-900/15'} space-y-3 transition-all duration-500">
                         <div class="flex items-center justify-between gap-2">
-                            <div>
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs font-extrabold text-brandRed">#${escapeHTML(order.id)}</span>
-                                <span class="text-[11px] text-gray-500 ml-2">${escapeHTML(order.time)}</span>
+                                ${isFresh ? '<span class="px-2 py-0.5 rounded-full bg-brandRed text-white text-[10px] font-bold uppercase tracking-wider animate-pulse">New Order</span>' : ''}
+                                <span class="text-[11px] text-gray-500">${escapeHTML(order.time)}</span>
                             </div>
                             <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-toasted text-[11px] font-bold">
                                 COD • ₹${Number(order.total)}
@@ -2117,7 +2200,8 @@
                             </button>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             };
 
             const onPageContainer = document.getElementById('onpage-orders-container');
